@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Events | Gig Harbor Community Garden</title>
+  <meta name="description" content="Potlucks, member garden parties and gardening tutorials at the Gig Harbor Community Garden.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,800;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="strip"><div class="wrap"><span>Gig Harbor, WA / Since 2008</span><span>A 501(c)(3) community garden</span></div></div>
+  <hr class="double-rule">
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <span class="the">The</span>
+        <span class="name">Gig Harbor Community Garden</span>
+        <span class="tag">Grow food. Grow community.</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="about.html">About</a>
+        <a href="giving-back.html">Giving Back</a>
+        <a href="events.html" aria-current="page">Events</a>
+        <a href="grow.html">Grow Your Own</a>
+        <a href="newsletter/index.html">Newsletter</a>
+        <a class="btn" href="join.html">Join</a>
+        <a class="btn donate" href="donate.html">Donate</a>
+      </nav>
+    </div>
+  </header>
+  <hr class="double-rule">
+  <main id="main">
+
+    <div class="wrap page-head">
+      <p class="kicker">Calendar</p>
+      <h1>Events</h1>
+      <p class="lead">Our season runs March through October. Everyone is welcome at the potlucks; garden parties are for members.</p>
+    </div>
+
+    <section class="tint">
+      <div class="wrap grid">
+        <div class="card"><div class="card-head">Community Potluck</div><div class="card-body"><p><strong>First Sunday, 5:30 PM</strong><br>Spinnaker Ridge Clubhouse. Bring a dish to share.</p></div></div>
+        <div class="card"><div class="card-head stone">Member Cleanup Garden Party</div><div class="card-body"><p><strong>Third Saturday, 9 AM to 12 PM</strong><br>At the garden. Weeding, compost, paths and common spaces.</p></div></div>
+        <div class="card"><div class="card-head">Gardening Tutorials</div><div class="card-body"><p><strong>Dates announced through the season</strong><br>Hands-on lessons in the garden and greenhouse.</p></div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="month-nav">
+          <button class="btn ghost" id="prev-month" aria-label="Previous month">&larr; Prev</button>
+          <h2 id="month-label" aria-live="polite" style="margin:0"></h2>
+          <button class="btn ghost" id="next-month" aria-label="Next month">Next &rarr;</button>
+        </div>
+        <div id="month-grid"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Upcoming</h2>
+        <div class="filters" role="group" aria-label="Filter events">
+          <button data-filter="all" aria-pressed="true">All</button>
+          <button data-filter="potluck" aria-pressed="false">Potlucks</button>
+          <button data-filter="cleanup" aria-pressed="false">Garden parties</button>
+          <button data-filter="tutorial" aria-pressed="false">Tutorials</button>
+        </div>
+        <ul class="event-list" id="event-list"></ul>
+      </div>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <h4>Visit</h4>
+        <p>The garden is at Wilkinson Farm in Gig Harbor, Washington.<br>
+        <a href="https://www.google.com/maps/search/?api=1&query=Wilkinson+Farm+Park+Gig+Harbor+WA">Open in Google Maps</a></p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:ghcommunitygardens@gmail.com">ghcommunitygardens@gmail.com</a></li>
+          <li><a href="#" title="Add the Facebook page link here">Facebook</a></li>
+          <li><a href="join.html">Become a member</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get the newsletter</h4>
+        <form class="signup" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" data-demo>
+          <label class="sr-only" for="signup-email">Email address</label>
+          <input type="email" id="signup-email" name="email" placeholder="you@example.com" required>
+          <button class="btn" type="submit">Sign up</button>
+          <p class="form-result small" hidden tabindex="-1">Thanks! You're on the list.</p>
+        </form>
+      </div>
+      <p class="legal">Gig Harbor Community Garden is a 501(c)(3) nonprofit. Donations are tax-deductible as allowed by law. Photos from <em>The Sprout &amp; Trowel</em>.</p>
+    </div>
+  </footer>
+  <script src="assets/js/events.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>
