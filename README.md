@@ -32,19 +32,27 @@ A plain HTML/CSS site styled after *The Sprout & Trowel* newsletter. It doesn't 
 ## Common edits
 
 - **Events:** edit `assets/js/events.js`. Recurring events repeat March through October. The two tutorials are examples, so replace or delete them.
-- **Videos:** on `grow.html`, replace each `<div class="video">Video coming soon</div>` with a YouTube embed:
-  `<div class="video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Video title" allowfullscreen></iframe></div>`
+- **Videos:** on `grow.html`, copy one of the video cards and change the video ID (the part after `embed/`) and the title.
 - **Harvest number:** on `giving-back.html`, change the `~1,000 lb` text.
-- **Facebook link:** search the pages for `title="Add the Facebook page link here"` and put the page address in place of `#`.
 - **Donate button:** on `donate.html`, replace `href="#"` on the **Donate online** button with your donation page link (for example Zeffy, PayPal or Givebutter).
 
-## Connect the forms
+## Join form → Google Form
 
-GitHub Pages can't receive form submissions on its own. Until a form service is connected, the membership and newsletter forms just show a thank-you message.
+The Join page sends each application to the garden's Google Form ("Member Join Form"), so answers show up in that form's Responses tab.
 
-1. Create a free form at https://formspree.io. It gives you an address like `https://formspree.io/f/abcd1234`.
-2. In `join.html` and in the footer of each page, replace `https://formspree.io/f/YOUR_FORM_ID` with your address.
-3. Submissions will then arrive in your email.
+To switch it on, the site needs the hidden ID of each Google Form question:
+
+1. Open the form in Google Forms (edit mode), click the **three-dot menu → Get pre-filled link**.
+2. Type an answer in every question (pick any choice, and pick **Other** for "How did you hear about us?"), then click **Get link → Copy link**.
+3. The link contains `entry.NNNN=...` once per question. Put each number into `assets/js/join-form.js` under `fields`.
+4. If the link shows `__other_option__` for "How did you hear about us?", set `heardOtherIsBuiltIn: true`.
+
+Until the IDs are filled in, the Join button opens the Google Form in a new tab instead, so no application is lost.
+
+Keep these in step with the Google Form, or Google will quietly reject the submission:
+
+- In the Google Form, only **Full Name**, **Cell Phone** and **Email Address** should be required.
+- Choice wording on the site must match the Google Form exactly. The site sends "A friend or Neigbor" to match the Google Form's current spelling. If you fix that typo in the Google Form, also change the `value` on that option in `join.html`.
 
 ## Photos
 

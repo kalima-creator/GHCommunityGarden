@@ -93,7 +93,7 @@ var GOOGLE_FORM = {
       .catch(function () {
         button.disabled = false;
         button.textContent = "Send my application";
-        showError("Sorry, that didn't go through. Please try again, or email ghcommunitygardens@gmail.com.");
+        showError("Sorry, that didn't go through. Please try again, or email ghcgboard@gmail.com.");
       });
   });
 })();

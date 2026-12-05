@@ -204,7 +204,7 @@ legend { font-weight: 600; padding: 0 6px; }
 
 /* Footer */
 .site-footer { background: var(--paper); margin-top: 40px; font-size: 1rem; }
-.site-footer .wrap { display: grid; grid-template-columns: 1.2fr 1fr 1.2fr; gap: 32px; padding-top: 36px; padding-bottom: 24px; }
+.site-footer .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding-top: 36px; padding-bottom: 24px; }
 .site-footer h4 { font-size: 1.05rem; color: var(--olive); }
 .site-footer ul { list-style: none; padding: 0; margin: 0; }
 .site-footer li { margin-bottom: 6px; }
@@ -239,3 +239,5 @@ legend { font-weight: 600; padding: 0 6px; }
 .hero .overlay > .wrap { width: 100%; }
 .nav a.btn, .nav a.btn:hover { color: var(--white); }
 .split img { max-height: 420px; }
+.video:has(iframe) { padding: 0; }
+.grid.videos { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
