@@ -46,9 +46,9 @@
 
     <section class="tint">
       <div class="wrap grid">
-        <div class="card"><div class="card-head">What you get</div><div class="card-body"><p>Your own raised bed, water from our automatic system, and a seat at every potluck.</p></div></div>
-        <div class="card"><div class="card-head">What it costs</div><div class="card-body"><p>A small yearly plot fee. Renewals are due at the beginning of February.</p></div></div>
-        <div class="card"><div class="card-head">What we ask</div><div class="card-body"><p>Keep your plot tended, and pitch in at the monthly member garden parties when you can.</p></div></div>
+        <div class="card"><div class="card-head">What you get</div><div class="card-body"><p>Your own raised bed (Full or Half plot), water from our automatic system, and a seat at every potluck.</p></div></div>
+        <div class="card"><div class="card-head">What it costs</div><div class="card-body"><p>A small yearly (full/half) plot fee. Renewals are due at the beginning of season.</p></div></div>
+        <div class="card"><div class="card-head">What we ask</div><div class="card-body"><p>Keep your plot weed-free and tended, and meet the monthly member garden work party requirements.</p></div></div>
       </div>
     </section>
 
@@ -56,50 +56,50 @@
       <div class="wrap" style="max-width:760px">
         <h2>Membership form</h2>
         <p>If all plots are taken, we'll add you to the waitlist and contact you when one opens.</p>
-        <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" data-demo>
+        <form id="join-form" novalidate>
+          <div class="field"><label for="name">Full name</label><input type="text" id="name" name="name" autocomplete="name" required></div>
           <div class="form-row">
-            <div class="field"><label for="name">Full name</label><input type="text" id="name" name="name" autocomplete="name" required></div>
             <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required></div>
-          </div>
-          <div class="form-row">
-            <div class="field"><label for="phone">Phone <span class="hint">(optional)</span></label><input type="tel" id="phone" name="phone" autocomplete="tel"></div>
-            <div class="field"><label for="area">Neighborhood or city</label><input type="text" id="area" name="neighborhood"></div>
+            <div class="field"><label for="cell">Cell</label><input type="tel" id="cell" name="cell" autocomplete="tel" required></div>
           </div>
           <fieldset>
             <legend>How would you like to take part?</legend>
-            <label class="choice"><input type="radio" name="membership" value="Plot" required> I'd like my own plot</label>
-            <label class="choice"><input type="radio" name="membership" value="Volunteer"> Volunteer only (no plot)</label>
+            <label class="choice"><input type="radio" name="membership" value="Full Plot"> Full Plot</label>
+            <label class="choice"><input type="radio" name="membership" value="Half Plot"> Half Plot</label>
+            <label class="choice"><input type="radio" name="membership" value="Volunteer Only"> Volunteer Only</label>
           </fieldset>
           <fieldset>
             <legend>Gardening experience</legend>
-            <label class="choice"><input type="radio" name="experience" value="New"> Brand new</label>
-            <label class="choice"><input type="radio" name="experience" value="Some"> Some experience</label>
-            <label class="choice"><input type="radio" name="experience" value="Experienced"> Experienced gardener</label>
+            <label class="choice"><input type="radio" name="experience" value="Brand new"> Brand new</label>
+            <label class="choice"><input type="radio" name="experience" value="Some experience"> Some experience</label>
+            <label class="choice"><input type="radio" name="experience" value="Experienced gardener"> Experienced gardener</label>
           </fieldset>
           <fieldset>
             <legend>I'm also interested in</legend>
-            <label class="choice"><input type="checkbox" name="interests" value="Food bank plots"> Helping with the food bank plots</label>
+            <label class="choice"><input type="checkbox" name="interests" value="Helping with the food bank plots"> Helping with the food bank plots</label>
             <label class="choice"><input type="checkbox" name="interests" value="Building and repairs"> Building and repairs</label>
+            <label class="choice"><input type="checkbox" name="interests" value="Writing for the newsletter"> Writing for the newsletter</label>
             <label class="choice"><input type="checkbox" name="interests" value="Teaching a tutorial"> Teaching a tutorial</label>
-            <label class="choice"><input type="checkbox" name="interests" value="Newsletter"> Writing for the newsletter</label>
           </fieldset>
           <div class="field">
             <label for="heard">How did you hear about us?</label>
             <select id="heard" name="heard">
               <option value="">Choose one</option>
-              <option>A friend or neighbor</option>
-              <option>City of Gig Harbor</option>
+              <option value="A friend or Neigbor">A friend or neighbor</option>
+              <option>City of Gig Harbor Web site</option>
               <option>Facebook</option>
-              <option>Walking by the garden</option>
+              <option>Walking by the Garden</option>
               <option>Other</option>
             </select>
           </div>
           <div class="field"><label for="notes">Anything else? <span class="hint">(optional)</span></label><textarea id="notes" name="notes" rows="4"></textarea></div>
+          <p class="form-error small" hidden role="alert" style="color:#a3255f"></p>
           <button class="btn" type="submit">Send my application</button>
-          <div class="notice form-result mt" hidden tabindex="-1"><strong>Thank you!</strong> A board member will be in touch soon. (Proof of concept: this form doesn't send yet.)</div>
+          <div class="notice form-result mt" hidden tabindex="-1"><strong>Thank you!</strong> Your application was sent. A board member will be in touch soon.</div>
         </form>
       </div>
     </section>
+    <script src="assets/js/join-form.js" defer></script>
 
   </main>
   <footer class="site-footer">
