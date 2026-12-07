@@ -241,3 +241,18 @@ legend { font-weight: 600; padding: 0 6px; }
 .split img { max-height: 420px; }
 .video:has(iframe) { padding: 0; }
 .grid.videos { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+
+/* Embedded payment forms (Zeffy) */
+.pay-layout { display: grid; grid-template-columns: 1fr 1.6fr; gap: 40px; align-items: start; }
+.pay-intro { position: sticky; top: 24px; }
+.pay-points { list-style: none; padding: 0; margin: 0 0 1em; }
+.pay-points li { padding: 8px 0 8px 28px; position: relative; border-bottom: 1px solid var(--stone); }
+.pay-points li::before { content: ""; position: absolute; left: 4px; top: 16px; width: 10px; height: 10px; background: var(--olive); }
+.pay-frame { background: var(--white); border: 1px solid var(--stone); border-top: 4px solid var(--olive); }
+.pay-frame iframe { display: block; width: 100%; border: 0; }
+.pay-frame.donation iframe { height: 1100px; }      /* raise if the form shows a scroll bar */
+.pay-frame.membership iframe { height: 1300px; }    /* raise if the form shows a scroll bar */
+@media (max-width: 860px) {
+  .pay-layout { grid-template-columns: 1fr; }
+  .pay-intro { position: static; }
+}
