@@ -19,7 +19,7 @@ window.GARDEN_EVENTS = {
       weekday: 0,
       start: "17:30",
       end: "",
-      place: "Spinnaker Ridge Clubhouse",
+      place: "Spinnaker Ridge Clubhouse (colder days) or the garden (summer)",
       note: "Bring a dish to share. Members, families and curious neighbors welcome."
     },
     {

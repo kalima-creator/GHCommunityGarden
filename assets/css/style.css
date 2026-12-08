@@ -256,3 +256,41 @@ legend { font-weight: 600; padding: 0 6px; }
   .pay-layout { grid-template-columns: 1fr; }
   .pay-intro { position: static; }
 }
+
+/* Planting schedule */
+:root { --p-in: #9aa77a; --p-ds: #55603a; --p-tp: #d08a2a; --p-hv: #c42f74; --p-now: #fbf3dc; }
+.fact .small-num { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+.plant-controls { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-bottom: 16px; }
+.plant-controls .filters { align-items: center; margin: 0; }
+.plant-label { font-weight: 600; font-size: .95rem; margin-right: 4px; }
+.plant-controls .filters button { display: inline-flex; align-items: center; gap: 8px; }
+.plant-controls .filters button[aria-pressed="true"] .sw { outline: 1px solid rgba(255,255,255,.7); }
+.plant-controls .filters button[aria-pressed="false"] .sw { opacity: .3; }
+.sw { display: inline-block; width: 22px; height: 8px; vertical-align: middle; }
+.sw.in { background: repeating-linear-gradient(45deg, var(--p-in) 0 3px, transparent 3px 5px); border: 1.5px solid var(--p-in); }
+.sw.ds { background: var(--p-ds); } .sw.tp { background: var(--p-tp); } .sw.hv { background: var(--p-hv); }
+.plant-wrap { overflow-x: auto; border: 1px solid var(--stone); background: var(--white); }
+.plant-grid { border-collapse: collapse; width: 100%; min-width: 860px; }
+.plant-grid th, .plant-grid td { padding: 0; }
+.plant-grid thead th { font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); padding: 10px 0; text-align: center; border-bottom: 2px solid var(--olive); }
+.plant-grid thead th.cur { color: var(--ink); }
+.plant-grid thead th.cur::after { content: "now"; display: block; font-size: .7rem; color: var(--p-tp); text-transform: none; }
+.plant-grid th.crop-h { text-align: left; padding-left: 14px; width: 200px; }
+.plant-grid tr.g td { background: var(--sage); font-family: var(--serif-head); font-weight: 700; font-size: .95rem; padding: 6px 14px; color: var(--olive-dark); }
+.plant-grid td.c { border-bottom: 1px solid var(--stone); border-left: 1px dashed var(--stone); vertical-align: middle; height: 46px; }
+.plant-grid td.c.cur { background: var(--p-now); }
+.plant-grid td.n { position: sticky; left: 0; background: var(--white); z-index: 1; border-bottom: 1px solid var(--stone); }
+.plant-grid .crop { all: unset; cursor: pointer; display: block; padding: 8px 14px; font-weight: 600; font-size: 1rem; width: 100%; box-sizing: border-box; }
+.plant-grid .crop:focus-visible { outline: 3px solid var(--olive); outline-offset: -3px; }
+.plant-grid .crop small { display: block; font-weight: 300; color: var(--ink-soft); font-size: .85rem; line-height: 1.3; }
+.plant-grid .ln { display: grid; grid-template-rows: repeat(4, 8px); gap: 2px; }
+.plant-grid .ln i { display: block; height: 8px; }
+.plant-grid .ln i.in { background: repeating-linear-gradient(45deg, var(--p-in) 0 3px, transparent 3px 5px); border-block: 1.5px solid var(--p-in); }
+.plant-grid .ln i.ds { background: var(--p-ds); } .plant-grid .ln i.tp { background: var(--p-tp); } .plant-grid .ln i.hv { background: var(--p-hv); }
+.plant-grid .ln i.s { margin-left: 3px; border-top-left-radius: 4px; border-bottom-left-radius: 4px; }
+.plant-grid .ln i.e { margin-right: 3px; border-top-right-radius: 4px; border-bottom-right-radius: 4px; }
+.plant-grid.hide-in .ln i.in, .plant-grid.hide-ds .ln i.ds, .plant-grid.hide-tp .ln i.tp, .plant-grid.hide-hv .ln i.hv { visibility: hidden; }
+.plant-grid tr.note td { padding: 10px 14px 14px; border-bottom: 1px solid var(--stone); background: var(--paper); font-size: 1rem; }
+.plant-grid tr.note p { margin: 0; max-width: 80ch; }
+.card-head .sw { margin-right: 6px; }
+.plant-grid { table-layout: fixed; }
