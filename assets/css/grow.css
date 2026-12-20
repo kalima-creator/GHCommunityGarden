@@ -4,7 +4,7 @@
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 /* What to Plant Now */
-.now-banner { background: var(--sage); padding: 24px 28px; border-left: 6px solid var(--olive); margin-bottom: 24px; }
+.now-banner { background: var(--sage); padding: 24px 28px; border-left: 6px solid var(--olive); margin-bottom: 16px; }
 .now-banner h2 { margin: 0 0 .2em; }
 .now-banner p { font-size: 1.2rem; margin: 0; }
 .now-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -18,7 +18,8 @@
 .crop-list a:hover span { text-decoration: underline; }
 .crop-list .thumb { width: 44px; height: 44px; object-fit: cover; border-radius: 50%; flex: none; background: var(--stone); }
 .crop-list small { display: block; color: var(--ink-soft); font-size: .85rem; }
-.now-strip { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin-top: 12px; }
+.strip-label { font-weight: 600; margin: 0 0 6px; }
+.now-strip { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin: 0 0 24px; }
 .now-strip button { font: inherit; background: var(--white); border: 1px solid var(--rule); padding: 8px 2px; cursor: pointer; color: var(--ink); text-align: center; }
 .now-strip button b { display: block; font-family: var(--serif-head); }
 .now-strip button small { display: block; font-size: .7rem; color: var(--ink-soft); }
