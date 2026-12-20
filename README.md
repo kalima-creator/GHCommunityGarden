@@ -46,7 +46,7 @@ A plain HTML/CSS site styled after *The Sprout & Trowel* newsletter. It doesn't 
 
 All crop data is in `assets/js/grow-data.js`, shared with the planting schedule. Each crop has its planting months (1 = Jan), the local growing note, growing facts from WSU Extension (EM057E), and good and bad neighbours from university extension research, each with its source. To add a crop or change a month, edit that file. The one-line monthly headlines are at the top of `assets/js/grow.js`. The sample plot plans are plain HTML in `plot-layouts.html` (one grid square = 1 sq ft; 14 across, 4 down). The Grow With Us drop-down menu is repeated in the header of every page.
 
-Plant photos go in `assets/img/plants/` named after the crop (for example `tomatoes.jpg`); add the file name and photo credit to that crop in grow-data.js. Crops without a photo show a plain leaf placeholder.
+Plant photos are openly licensed Wikimedia Commons images, linked (not stored) from upload.wikimedia.org. Each crop's `img` and `photo` (author, licence, page link) in grow-data.js say which photo it uses. If a link ever breaks, that crop shows a leaf placeholder. To use your own photo instead, put it in `assets/img/plants/` (for example `tomatoes.jpg`), set `img` to that path and update `photo`.
 
 ## Join form → Google Form
 

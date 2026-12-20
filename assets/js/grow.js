@@ -36,8 +36,22 @@
   function link(c) { return "plant.html?crop=" + encodeURIComponent(c.slug); }
   function img(c, cls) {
     if (!c.img) return '<div class="' + (cls || "") + ' no-photo" aria-hidden="true"></div>';
-    return '<img class="' + (cls || "") + '" src="' + esc(c.img) + '" alt="' + esc(c.name) + '" loading="lazy">';
+    var ph = c.photo || {};
+    var big = cls === "hero-img";
+    var src = big ? c.img : (ph.small || c.img);
+    var alt = big && ph.small ? ph.small : "";
+    return '<img class="' + (cls || "") + '" src="' + esc(src) + '" data-alt="' + esc(alt) + '" alt="' + esc(c.name) +
+      '" loading="lazy" onerror="GHCG_imgFail(this)">';
   }
+  // Photos are linked from Wikimedia Commons. If one fails, try the smaller size, then show the leaf placeholder.
+  window.GHCG_imgFail = function (el) {
+    var alt = el.getAttribute("data-alt");
+    if (alt) { el.setAttribute("data-alt", ""); el.src = alt; return; }
+    var d = document.createElement("div");
+    d.className = el.className + " no-photo";
+    d.setAttribute("aria-hidden", "true");
+    el.parentNode.replaceChild(d, el);
+  };
   function plantOut(c, m) { return has(c.sowOut, m) || has(c.plantOut, m); }
   function isHerb(s) { return s.indexOf("h:") === 0; }
   function srcLink(key) {
