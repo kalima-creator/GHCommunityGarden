@@ -12,10 +12,11 @@ A plain HTML/CSS site styled after *The Sprout & Trowel* newsletter. It doesn't 
 | `events.html` | Calendar of potlucks, garden parties and tutorials |
 | `grow.html` | Grow Your Own: tips and videos |
 | `planting-schedule.html` | Month-by-month planting schedule |
-| `what-to-plant.html` | Grow With Us: what to sow, plant and harvest this month |
+| `what-to-plant.html` | Old page, now forwards visitors to the planting schedule |
 | `plant-guide.html`, `plant.html` | Grow With Us: plant cards and one profile page per crop (`plant.html?crop=tomatoes`) |
 | `good-neighbours.html` | Grow With Us: companion chart |
 | `plot-layouts.html` | Grow With Us: sample 4 × 14 ft plot plans |
+| `search-varieties.html` | Grow With Us: Fryd plant library search, shown in a frame |
 | `newsletter/` | Newsletter archive and Issue 1 |
 | `join.html` | Membership form |
 | `donate.html` | Donations |

@@ -140,3 +140,9 @@ a.chip:hover { border-color: var(--olive); background: var(--sage); }
   .nav-sub, .nav-drop:hover .nav-sub { display: flex; position: static; box-shadow: none; border: 0; border-left: 2px solid var(--stone); margin: 4px 0 0 4px; padding: 0; width: 100%; }
   .nav .nav-sub a { padding: 6px 12px; }
 }
+
+.fryd-link { margin: 24px 0 8px; }
+.nav .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+.fryd-frame { border: 1px solid var(--stone); background: var(--white); }
+.fryd-frame iframe { display: block; width: 100%; height: 80vh; min-height: 640px; border: 0; }

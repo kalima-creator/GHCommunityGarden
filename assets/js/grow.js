@@ -176,7 +176,8 @@
         '<p class="small"><a href="planting-schedule.html">See all crops on the planting schedule</a></p></section>' +
         '<section class="profile-sec nb-cols"><div><h2><span class="mark good" aria-hidden="true">✓</span> Good neighbours</h2>' + nb(c.good) + "</div>" +
         '<div><h2><span class="mark bad" aria-hidden="true">✗</span> Keep apart</h2>' + nb(c.bad) + "</div></section>" +
-        '<p class="small muted">Plant facts, photo and neighbours from the <a href="https://fryd.app" target="_blank" rel="noopener">Fryd plant database</a>, where you can browse varieties and plan beds. Planting months are for the Gig Harbor area.</p>' +
+        '<p class="fryd-link"><a class="btn ghost" href="search-varieties.html?crop=' + encodeURIComponent(c.slug) + '">Browse ' + esc(c.name.toLowerCase()) + ' varieties</a></p>' +
+        '<p class="small muted">Plant facts, photo and neighbours from the <a href="https://fryd.app/en/library" target="_blank" rel="noopener">Fryd plant library</a>. Planting months are for the Gig Harbor area.</p>' +
         '<nav class="prev-next" aria-label="More plants"><a href="' + link(prev) + '">← ' + esc(prev.name) + '</a><a href="' + link(next) + '">' + esc(next.name) + " →</a></nav>";
     }
   }
@@ -235,6 +236,13 @@
     }
   }
 
+  /* ---------- Search Plant Varieties: open a crop's Fryd page in the frame ---------- */
+  var frame = document.getElementById("fryd-frame");
+  if (frame) {
+    var fc = bySlug[new URLSearchParams(location.search).get("crop")];
+    if (fc && fc.frydUrl) frame.src = fc.frydUrl;
+  }
+
   /* ---------- Home page box ---------- */
   var box = document.getElementById("month-box");
   if (box) {
@@ -248,6 +256,6 @@
       '<p class="lead-sm">' + esc(MONTH_NOTES[mm - 1]) + "</p>" +
       '<dl class="mb-list"><div><dt>Plant</dt><dd>' + names(function (c) { return has(c.sowIn, mm) || plantOut(c, mm); }) + "</dd></div>" +
       "<div><dt>Harvest</dt><dd>" + names(function (c) { return has(c.harvest, mm); }) + "</dd></div></dl>" +
-      '<a class="btn ghost" href="what-to-plant.html">What to plant now</a>';
+      '<a class="btn ghost" href="planting-schedule.html">See the planting schedule</a>';
   }
 })();
