@@ -16,7 +16,7 @@ A plain HTML/CSS site styled after *The Sprout & Trowel* newsletter. It doesn't 
 | `plant-guide.html`, `plant.html` | Grow With Us: plant cards and one profile page per crop (`plant.html?crop=tomatoes`) |
 | `good-neighbours.html` | Grow With Us: companion chart |
 | `plot-layouts.html` | Grow With Us: sample 4 × 14 ft plot plans |
-| `search-varieties.html` | Grow With Us: Fryd plant library search, shown in a frame |
+| `search-varieties.html` | Removed page, now forwards visitors to the Plant Guide |
 | `newsletter/` | Newsletter archive and Issue 1 |
 | `join.html` | Membership form |
 | `donate.html` | Donations |
@@ -46,7 +46,7 @@ A plain HTML/CSS site styled after *The Sprout & Trowel* newsletter. It doesn't 
 
 All crop data is in `assets/js/grow-data.js`, shared with the planting schedule. Each crop has its planting months (1 = Jan), the local growing note, and a snapshot of plant facts, photo and good and bad neighbours from the Fryd plant database (fryd.app). To add a crop or change a month, edit that file. The one-line monthly headlines are at the top of `assets/js/grow.js`. The sample plot plans are plain HTML in `plot-layouts.html` (one grid square = 1 sq ft; 14 across, 4 down). The Grow With Us drop-down menu is repeated in the header of every page.
 
-Plant photos load from Fryd's image server (cdn.fryd.app).
+Plant photos load from Fryd's image server (cdn.fryd.app). Each plant profile has a button that opens that crop's page in Fryd's free public library in a new tab (`frydUrl` in grow-data.js).
 
 ## Join form → Google Form
 

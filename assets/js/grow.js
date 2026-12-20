@@ -176,7 +176,7 @@
         '<p class="small"><a href="planting-schedule.html">See all crops on the planting schedule</a></p></section>' +
         '<section class="profile-sec nb-cols"><div><h2><span class="mark good" aria-hidden="true">✓</span> Good neighbours</h2>' + nb(c.good) + "</div>" +
         '<div><h2><span class="mark bad" aria-hidden="true">✗</span> Keep apart</h2>' + nb(c.bad) + "</div></section>" +
-        '<p class="fryd-link"><a class="btn ghost" href="search-varieties.html?crop=' + encodeURIComponent(c.slug) + '">Browse ' + esc(c.name.toLowerCase()) + ' varieties</a></p>' +
+        '<p class="fryd-link"><a class="btn ghost" href="' + esc(c.frydUrl) + '" target="_blank" rel="noopener">Browse ' + esc(c.name.toLowerCase()) + ' varieties on Fryd ↗</a></p>' +
         '<p class="small muted">Plant facts, photo and neighbours from the <a href="https://fryd.app/en/library" target="_blank" rel="noopener">Fryd plant library</a>. Planting months are for the Gig Harbor area.</p>' +
         '<nav class="prev-next" aria-label="More plants"><a href="' + link(prev) + '">← ' + esc(prev.name) + '</a><a href="' + link(next) + '">' + esc(next.name) + " →</a></nav>";
     }
