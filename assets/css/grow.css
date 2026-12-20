@@ -1,0 +1,121 @@
+/* Grow With Us pages */
+:root { --g-in: #9aa77a; --g-ds: #55603a; --g-tp: #d08a2a; --g-hv: #c42f74; --g-now: #fbf3dc; --g-good: #3f7a3a; --g-bad: #b3362f; }
+.muted { color: var(--ink-soft); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* Section tabs */
+.subnav { display: flex; gap: 4px 24px; flex-wrap: wrap; border-bottom: 1px solid var(--stone); margin-top: 8px; }
+.subnav a { text-decoration: none; color: var(--ink); padding: 8px 0; border-bottom: 3px solid transparent; font-family: var(--serif-head); font-weight: 700; }
+.subnav a:hover, .subnav a[aria-current="page"] { border-bottom-color: var(--olive); }
+
+/* What to Plant Now */
+.now-banner { background: var(--sage); padding: 24px 28px; border-left: 6px solid var(--olive); margin-bottom: 24px; }
+.now-banner h2 { margin: 0 0 .2em; }
+.now-banner p { font-size: 1.2rem; margin: 0; }
+.now-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.now-col { background: var(--white); border: 1px solid var(--stone); border-top: 6px solid var(--olive); padding: 16px 18px; }
+.now-col.in { border-top-color: var(--g-in); } .now-col.out { border-top-color: var(--g-tp); } .now-col.hv { border-top-color: var(--g-hv); }
+.now-col h3 { display: flex; justify-content: space-between; align-items: baseline; }
+.now-col .count { font-size: .9rem; color: var(--ink-soft); font-family: inherit; font-weight: 400; }
+.crop-list { list-style: none; margin: 0; padding: 0; }
+.crop-list li + li { border-top: 1px solid var(--stone); }
+.crop-list a { display: flex; align-items: center; gap: 12px; padding: 8px 0; text-decoration: none; color: var(--ink); }
+.crop-list a:hover span { text-decoration: underline; }
+.crop-list .thumb { width: 44px; height: 44px; object-fit: cover; border-radius: 50%; flex: none; background: var(--stone); }
+.crop-list small { display: block; color: var(--ink-soft); font-size: .85rem; }
+.now-strip { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin-top: 12px; }
+.now-strip button { font: inherit; background: var(--white); border: 1px solid var(--rule); padding: 8px 2px; cursor: pointer; color: var(--ink); text-align: center; }
+.now-strip button b { display: block; font-family: var(--serif-head); }
+.now-strip button small { display: block; font-size: .7rem; color: var(--ink-soft); }
+.now-strip button.cur { box-shadow: inset 0 -3px 0 var(--g-tp); }
+.now-strip button[aria-pressed="true"] { background: var(--olive); border-color: var(--olive); color: var(--white); }
+.now-strip button[aria-pressed="true"] small { color: var(--white); }
+
+/* Plant Guide cards */
+.plant-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+.plant-card { display: flex; flex-direction: column; background: var(--paper); text-decoration: none; color: var(--ink); border: 1px solid var(--stone); transition: transform .15s; }
+.plant-card:hover { transform: translateY(-2px); border-color: var(--olive); }
+.plant-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--stone); }
+.pc-body { padding: 12px 16px 16px; }
+.pc-body h3 { margin: 0 0 .4em; font-size: 1.2rem; }
+.pc-facts { list-style: none; margin: 0; padding: 0; font-size: .9rem; }
+.pc-facts li { display: flex; gap: 8px; }
+.pc-facts b { width: 64px; flex: none; font-weight: 600; color: var(--ink-soft); }
+
+/* Profile */
+.crumbs { font-size: .9rem; margin: 24px 0 16px; }
+.profile-top { display: grid; grid-template-columns: minmax(240px, 2fr) 3fr; gap: 32px; align-items: start; }
+.profile-top .hero-img { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--stone); }
+.latin { color: var(--ink-soft); margin-top: -.4em; }
+.facts-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 16px 0 0; }
+.facts-list div { background: var(--paper); padding: 10px 14px; }
+.facts-list dt { font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+.facts-list dd { margin: 0; font-weight: 600; }
+.profile-sec { padding: 32px 0 8px; }
+.season-wrap { overflow-x: auto; }
+.season { border-collapse: separate; border-spacing: 2px; width: 100%; min-width: 520px; }
+.season th { font-size: .8rem; color: var(--ink-soft); font-weight: 600; text-align: left; white-space: nowrap; padding-right: 10px; }
+.season thead th, .season tr:first-child th { text-align: center; padding: 0; }
+.season th.cur { color: var(--g-tp); }
+.season td { height: 18px; background: var(--stone); opacity: .5; }
+.season td.cur { outline: 2px solid var(--g-tp); }
+.season td.in { background: repeating-linear-gradient(45deg, var(--g-in) 0 3px, transparent 3px 5px); opacity: 1; }
+.season td.ds { background: var(--g-ds); opacity: 1; } .season td.tp { background: var(--g-tp); opacity: 1; } .season td.hv { background: var(--g-hv); opacity: 1; }
+.local-note { background: var(--g-now); padding: 12px 16px; margin-top: 12px; max-width: 80ch; }
+.nb-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.mark { display: inline-block; width: 1.4em; height: 1.4em; line-height: 1.4em; text-align: center; color: var(--white); border-radius: 50%; font-size: .8em; vertical-align: middle; }
+.mark.good { background: var(--g-good); } .mark.bad { background: var(--g-bad); }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-block; padding: 4px 12px; background: var(--white); border: 1px solid var(--rule); text-decoration: none; color: var(--ink); font-size: .95rem; }
+a.chip:hover { border-color: var(--olive); background: var(--sage); }
+.chip.herb { background: var(--paper); border-style: dashed; }
+.prev-next { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--stone); margin-top: 24px; padding-top: 16px; }
+
+/* Good Neighbours */
+.pair-picker { margin-bottom: 20px; }
+.pair-result { background: var(--white); border: 1px solid var(--stone); padding: 20px 24px; min-height: 120px; }
+.matrix-wrap { overflow: auto; border: 1px solid var(--stone); background: var(--white); max-height: 80vh; }
+.matrix { border-collapse: collapse; font-size: .85rem; }
+.matrix th { font-weight: 600; white-space: nowrap; background: var(--white); }
+.matrix tbody th { position: sticky; left: 0; text-align: left; padding: 0 10px; z-index: 1; border-right: 2px solid var(--olive); }
+.matrix thead th { position: sticky; top: 0; height: 150px; vertical-align: bottom; padding: 0 0 6px; z-index: 2; border-bottom: 2px solid var(--olive); }
+.matrix thead th span { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); }
+.matrix thead td { position: sticky; top: 0; left: 0; background: var(--white); z-index: 3; }
+.matrix td { width: 30px; min-width: 30px; height: 30px; text-align: center; border: 1px solid var(--stone); font-weight: 700; }
+.matrix td.good { background: #e1eedb; color: var(--g-good); }
+.matrix td.bad { background: #f6dcd9; color: var(--g-bad); }
+.matrix td.self { background: var(--stone); }
+.matrix tr:hover th, .matrix tr:hover td.ok { background: var(--g-now); }
+.legend { display: flex; gap: 20px; flex-wrap: wrap; font-size: .9rem; margin: 10px 0 0; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { display: inline-block; width: 18px; height: 18px; border: 1px solid var(--stone); font-style: normal; text-align: center; line-height: 16px; font-weight: 700; }
+.legend i.good { background: #e1eedb; color: var(--g-good); } .legend i.bad { background: #f6dcd9; color: var(--g-bad); }
+
+/* Bed layouts */
+.beds { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+.bed h3 { margin-bottom: .2em; }
+.bed .when { color: var(--ink-soft); margin-bottom: 10px; }
+.bed-grid { display: grid; gap: 3px; background: #6b4e2e; padding: 6px; border-radius: 3px; }
+.bed-grid > div { background: #f3ead8; display: flex; align-items: center; justify-content: center; text-align: center; font-size: .8rem; font-weight: 600; line-height: 1.15; padding: 6px 4px; min-height: 48px; }
+.bed-grid .t { background: #f6d6cf; } .bed-grid .h { background: #dfead2; } .bed-grid .r { background: #f7e3c4; } .bed-grid .l { background: #e3ecd0; } .bed-grid .p { background: #d9e8e2; } .bed-grid .c { background: #f5edb8; } .bed-grid .s { background: #f2d9b0; }
+.bed-axis { display: flex; justify-content: space-between; font-size: .75rem; color: var(--ink-soft); margin-top: 4px; }
+.bed ul { margin: 10px 0 0; padding-left: 20px; font-size: .95rem; }
+
+/* Home page box */
+.month-box { background: var(--white); border: 1px solid var(--stone); border-left: 6px solid var(--g-tp); padding: 24px 28px; }
+.month-box .lead-sm { font-size: 1.15rem; }
+.mb-list { margin: 0 0 16px; display: grid; gap: 6px; }
+.mb-list div { display: grid; grid-template-columns: 80px 1fr; }
+.mb-list dt { font-weight: 600; }
+.mb-list dd { margin: 0; }
+
+@media (max-width: 760px) {
+  .now-cols, .nb-cols, .profile-top { grid-template-columns: 1fr; }
+  .now-strip { grid-template-columns: repeat(6, 1fr); }
+  .profile-top .hero-img { max-height: 320px; aspect-ratio: auto; }
+}
+.pt0 { padding-top: 0; }
+.wrap.page-head { padding-left: 24px; padding-right: 24px; }
+.crop-list .thumb, .plant-card img, .profile-top .hero-img { font-size: 0; color: transparent; }
+.season { table-layout: fixed; }
+.season tr:first-child td { background: none; width: 110px; }

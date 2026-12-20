@@ -11,6 +11,10 @@ A plain HTML/CSS site styled after *The Sprout & Trowel* newsletter. It doesn't 
 | `giving-back.html` | Food bank plots |
 | `events.html` | Calendar of potlucks, garden parties and tutorials |
 | `grow.html` | Grow Your Own: tips and videos |
+| `planting-schedule.html` | Month-by-month planting schedule |
+| `what-to-plant.html` | Grow With Us: what to sow, plant and harvest this month |
+| `plant-guide.html`, `plant.html` | Grow With Us: plant cards and one profile page per crop (`plant.html?crop=tomatoes`) |
+| `good-neighbours.html` | Grow With Us: companion chart and sample bed layouts |
 | `newsletter/` | Newsletter archive and Issue 1 |
 | `join.html` | Membership form |
 | `donate.html` | Donations |
@@ -35,6 +39,12 @@ A plain HTML/CSS site styled after *The Sprout & Trowel* newsletter. It doesn't 
 - **Videos:** on `grow.html`, copy one of the video cards and change the video ID (the part after `embed/`) and the title.
 - **Harvest number:** on `giving-back.html`, change the `~1,000 lb` text.
 - **Donate button:** on `donate.html`, replace `href="#"` on the **Donate online** button with your donation page link (for example Zeffy, PayPal or Givebutter).
+
+## Grow With Us pages
+
+All crop data is in `assets/js/grow-data.js`, shared with the planting schedule. Each crop has its planting months (1 = Jan), the local growing note, and a snapshot of plant facts, photo and good and bad neighbours from the Fryd plant database (fryd.app). To add a crop or change a month, edit that file. The one-line monthly headlines are at the top of `assets/js/grow.js`. The sample bed layouts are plain HTML in `good-neighbours.html`.
+
+Plant photos load from Fryd's image server (cdn.fryd.app).
 
 ## Join form → Google Form
 
