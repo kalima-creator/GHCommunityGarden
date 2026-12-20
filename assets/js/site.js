@@ -12,6 +12,22 @@
     });
   }
 
+  /* ---------- Grow With Us drop-down ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll(".nav-drop"), function (d) {
+    var b = d.querySelector(".nav-drop-btn");
+    if (!b) return;
+    b.addEventListener("click", function () {
+      var open = d.classList.toggle("open");
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", function (e) {
+      if (!d.contains(e.target)) { d.classList.remove("open"); b.setAttribute("aria-expanded", "false"); }
+    });
+    d.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { d.classList.remove("open"); b.setAttribute("aria-expanded", "false"); b.focus(); }
+    });
+  });
+
   /* ---------- Events ---------- */
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];

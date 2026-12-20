@@ -86,7 +86,7 @@ strong { font-weight: 600; }
 
 /* Page header for inner pages */
 .page-head { padding: 48px 0 24px; }
-.page-head p.lead { font-size: 1.25rem; max-width: 60ch; color: var(--ink-soft); }
+.page-head p.lead { font-size: 1.25rem; color: var(--ink-soft); }
 .banner { width: 100%; height: clamp(200px, 36vh, 360px); object-fit: cover; }
 
 section { padding: 40px 0; }
@@ -291,6 +291,6 @@ legend { font-weight: 600; padding: 0 6px; }
 .plant-grid .ln i.e { margin-right: 3px; border-top-right-radius: 4px; border-bottom-right-radius: 4px; }
 .plant-grid.hide-in .ln i.in, .plant-grid.hide-ds .ln i.ds, .plant-grid.hide-tp .ln i.tp, .plant-grid.hide-hv .ln i.hv { visibility: hidden; }
 .plant-grid tr.note td { padding: 10px 14px 14px; border-bottom: 1px solid var(--stone); background: var(--paper); font-size: 1rem; }
-.plant-grid tr.note p { margin: 0; max-width: 80ch; }
+.plant-grid tr.note p { margin: 0; }
 .card-head .sw { margin-right: 6px; }
 .plant-grid { table-layout: fixed; }

@@ -3,11 +3,6 @@
 .muted { color: var(--ink-soft); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
-/* Section tabs */
-.subnav { display: flex; gap: 4px 24px; flex-wrap: wrap; border-bottom: 1px solid var(--stone); margin-top: 8px; }
-.subnav a { text-decoration: none; color: var(--ink); padding: 8px 0; border-bottom: 3px solid transparent; font-family: var(--serif-head); font-weight: 700; }
-.subnav a:hover, .subnav a[aria-current="page"] { border-bottom-color: var(--olive); }
-
 /* What to Plant Now */
 .now-banner { background: var(--sage); padding: 24px 28px; border-left: 6px solid var(--olive); margin-bottom: 24px; }
 .now-banner h2 { margin: 0 0 .2em; }
@@ -32,7 +27,8 @@
 .now-strip button[aria-pressed="true"] small { color: var(--white); }
 
 /* Plant Guide cards */
-.plant-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+.plant-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+@media (max-width: 520px) { .plant-cards { grid-template-columns: 1fr 1fr; gap: 12px; } .pc-facts li { display: block; } .pc-facts b { width: auto; margin-right: 4px; } }
 .plant-card { display: flex; flex-direction: column; background: var(--paper); text-decoration: none; color: var(--ink); border: 1px solid var(--stone); transition: transform .15s; }
 .plant-card:hover { transform: translateY(-2px); border-color: var(--olive); }
 .plant-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--stone); }
@@ -61,7 +57,7 @@
 .season td.cur { outline: 2px solid var(--g-tp); }
 .season td.in { background: repeating-linear-gradient(45deg, var(--g-in) 0 3px, transparent 3px 5px); opacity: 1; }
 .season td.ds { background: var(--g-ds); opacity: 1; } .season td.tp { background: var(--g-tp); opacity: 1; } .season td.hv { background: var(--g-hv); opacity: 1; }
-.local-note { background: var(--g-now); padding: 12px 16px; margin-top: 12px; max-width: 80ch; }
+.local-note { background: var(--g-now); padding: 12px 16px; margin-top: 12px; }
 .nb-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
 .mark { display: inline-block; width: 1.4em; height: 1.4em; line-height: 1.4em; text-align: center; color: var(--white); border-radius: 50%; font-size: .8em; vertical-align: middle; }
 .mark.good { background: var(--g-good); } .mark.bad { background: var(--g-bad); }
@@ -91,15 +87,24 @@ a.chip:hover { border-color: var(--olive); background: var(--sage); }
 .legend i { display: inline-block; width: 18px; height: 18px; border: 1px solid var(--stone); font-style: normal; text-align: center; line-height: 16px; font-weight: 700; }
 .legend i.good { background: #e1eedb; color: var(--g-good); } .legend i.bad { background: #f6dcd9; color: var(--g-bad); }
 
-/* Bed layouts */
-.beds { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
-.bed h3 { margin-bottom: .2em; }
-.bed .when { color: var(--ink-soft); margin-bottom: 10px; }
-.bed-grid { display: grid; gap: 3px; background: #6b4e2e; padding: 6px; border-radius: 3px; }
-.bed-grid > div { background: #f3ead8; display: flex; align-items: center; justify-content: center; text-align: center; font-size: .8rem; font-weight: 600; line-height: 1.15; padding: 6px 4px; min-height: 48px; }
+/* Plot layouts (4 x 14 ft, one grid cell = 1 sq ft) */
+.beds { display: grid; gap: 48px; }
+.bed-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
+.bed-head h2 { margin: 0; }
+.bed .when { color: var(--ink-soft); margin: 0 0 10px; }
+.bed-scroll { overflow-x: auto; }
+.bed-grid { display: grid; grid-template-columns: repeat(14, minmax(48px, 1fr)); grid-auto-rows: 64px; gap: 3px; background: #6b4e2e; padding: 6px; border-radius: 3px; min-width: 720px; }
+.bed-grid > div { background: #f3ead8; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: .85rem; font-weight: 600; line-height: 1.2; padding: 4px; }
+.bed-grid small { font-weight: 400; font-size: .8rem; }
 .bed-grid .t { background: #f6d6cf; } .bed-grid .h { background: #dfead2; } .bed-grid .r { background: #f7e3c4; } .bed-grid .l { background: #e3ecd0; } .bed-grid .p { background: #d9e8e2; } .bed-grid .c { background: #f5edb8; } .bed-grid .s { background: #f2d9b0; }
-.bed-axis { display: flex; justify-content: space-between; font-size: .75rem; color: var(--ink-soft); margin-top: 4px; }
-.bed ul { margin: 10px 0 0; padding-left: 20px; font-size: .95rem; }
+.bed-axis { text-align: center; font-size: .8rem; color: var(--ink-soft); margin-top: 4px; min-width: 720px; }
+.bed ul { margin: 12px 0 0; padding-left: 20px; columns: 2 320px; column-gap: 40px; }
+.bed li { break-inside: avoid; margin-bottom: 4px; }
+
+/* Next page link */
+.next-step { display: flex; justify-content: flex-end; align-items: baseline; gap: 12px; border-top: 1px solid var(--stone); padding-top: 16px; }
+.next-step span { color: var(--ink-soft); font-size: .9rem; }
+.next-step a { font-family: var(--serif-head); font-weight: 700; font-size: 1.2rem; }
 
 /* Home page box */
 .month-box { background: var(--white); border: 1px solid var(--stone); border-left: 6px solid var(--g-tp); padding: 24px 28px; }
@@ -119,3 +124,18 @@ a.chip:hover { border-color: var(--olive); background: var(--sage); }
 .crop-list .thumb, .plant-card img, .profile-top .hero-img { font-size: 0; color: transparent; }
 .season { table-layout: fixed; }
 .season tr:first-child td { background: none; width: 110px; }
+
+/* Grow With Us drop-down in the main menu */
+.nav-drop { position: relative; display: flex; align-items: center; }
+.nav-drop-btn { background: none; border: 0; font: inherit; color: var(--ink); cursor: pointer; padding: 4px 2px 4px 4px; line-height: 1; }
+.nav-sub { display: none; position: absolute; top: 100%; left: -16px; z-index: 20; min-width: 230px; background: var(--white); border: 1px solid var(--rule); box-shadow: 0 6px 18px rgba(0,0,0,.12); padding: 6px 0; flex-direction: column; }
+.nav-drop:hover .nav-sub, .nav-drop:focus-within .nav-sub, .nav-drop.open .nav-sub { display: flex; }
+.nav .nav-sub a { display: block; padding: 8px 16px; border-bottom: 0; border-left: 3px solid transparent; }
+.nav .nav-sub a:hover { background: var(--sage); }
+.nav .nav-sub a[aria-current="page"] { border-left-color: var(--olive); font-weight: 600; }
+@media (max-width: 860px) {
+  .nav-drop { flex-wrap: wrap; width: 100%; }
+  .nav-drop-btn { display: none; }
+  .nav-sub, .nav-drop:hover .nav-sub { display: flex; position: static; box-shadow: none; border: 0; border-left: 2px solid var(--stone); margin: 4px 0 0 4px; padding: 0; width: 100%; }
+  .nav .nav-sub a { padding: 6px 12px; }
+}
