@@ -141,10 +141,16 @@ a.chip:hover { border-color: var(--olive); background: var(--sage); }
   .nav .nav-sub a { padding: 6px 12px; }
 }
 
-.fryd-link { margin: 24px 0 8px; }
 .nav .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
-.fryd-frame { border: 1px solid var(--stone); background: var(--white); }
-.fryd-frame iframe { display: block; width: 100%; height: 80vh; min-height: 640px; border: 0; }
-.fryd-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; background: var(--sage); padding: 14px 20px; margin-bottom: 16px; }
-.fryd-note p { margin: 0; flex: 1 1 420px; }
+/* Placeholder when a crop has no photo yet */
+.no-photo { background: var(--sage) url("../img/favicon.svg") center / 56px no-repeat; }
+.plant-card .no-photo { width: 100%; aspect-ratio: 4 / 3; background: var(--sage) url("../img/favicon.svg") center / 56px no-repeat; }
+.profile-top .no-photo { width: 100%; aspect-ratio: 1; background: var(--sage) url("../img/favicon.svg") center / 96px no-repeat; }
+.profile-top figure { margin: 0; }
+.photo-credit { font-size: .8rem; color: var(--ink-soft); margin-top: 6px; }
+.nb-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.nb-list li { display: grid; grid-template-columns: max-content 1fr; gap: 12px; align-items: baseline; }
+.nb-list li span:last-child { font-size: .95rem; color: var(--ink-soft); }
+@media (max-width: 520px) { .nb-list li { grid-template-columns: 1fr; gap: 4px; } }
+.sources ul { padding-left: 20px; }

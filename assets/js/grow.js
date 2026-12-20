@@ -1,14 +1,15 @@
-/* GROW WITH US — What to Plant Now, Plant Guide, plant profiles, Good Neighbours,
+/* GROW WITH US — Plant Guide, plant profiles, Good Neighbours,
    and the "This month in the garden" box on the home page.
-   Data: assets/js/grow-data.js. Month headlines: MONTH_NOTES below. */
+   Data and sources: assets/js/grow-data.js. Month headlines: MONTH_NOTES below. */
 (function () {
   "use strict";
   var CROPS = window.GHCG_CROPS || [];
+  var SOURCES = window.GHCG_SOURCES || {};
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var M3 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   var GROUPS = [["warm", "Warm-season"], ["cool", "Greens and cabbage family"], ["root", "Roots, onions and potatoes"], ["over", "Overwintering"]];
 
-  /* One line per month for Gig Harbor. Edit freely. */
+  /* One line per month for Gig Harbor, shown in the home page box. Edit freely. */
   var MONTH_NOTES = [
     "Plan the year, order seeds and start onions indoors.",
     "Start peppers, early cabbage-family crops and lettuce indoors. Sow fava beans.",
@@ -34,70 +35,34 @@
   function thisMonth() { return new Date().getMonth() + 1; }
   function link(c) { return "plant.html?crop=" + encodeURIComponent(c.slug); }
   function img(c, cls) {
-    return '<img class="' + (cls || "") + '" src="' + esc(c.img) + '" alt="' + esc(c.name) + '" loading="lazy" referrerpolicy="no-referrer">';
+    if (!c.img) return '<div class="' + (cls || "") + ' no-photo" aria-hidden="true"></div>';
+    return '<img class="' + (cls || "") + '" src="' + esc(c.img) + '" alt="' + esc(c.name) + '" loading="lazy">';
   }
   function plantOut(c, m) { return has(c.sowOut, m) || has(c.plantOut, m); }
-
-  /* Good, bad or neutral, combining both crops' Fryd lists. A "bad" from either side wins. */
-  function rel(a, b) {
-    if (a === b) return "self";
-    if (has(a.bad, b.slug) || has(b.bad, a.slug)) return "bad";
-    if (has(a.good, b.slug) || has(b.good, a.slug)) return "good";
-    return "ok";
+  function isHerb(s) { return s.indexOf("h:") === 0; }
+  function srcLink(key) {
+    var s = SOURCES[key];
+    return s ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.title) + "</a>" : "";
   }
-
-  /* ---------- What to Plant Now ---------- */
-  var cols = document.getElementById("now-cols");
-  if (cols) {
-    var strip = document.getElementById("now-strip");
-    var params = new URLSearchParams(location.search);
-    var sel = +params.get("m") || thisMonth();
-    if (sel < 1 || sel > 12) sel = thisMonth();
-
-    var item = function (c, extra) {
-      return '<li><a href="' + link(c) + '">' + img(c, "thumb") + '<span>' + esc(c.name) + (extra ? '<small>' + extra + '</small>' : "") + '</span></a></li>';
-    };
-    var column = function (title, cls, list, empty) {
-      return '<div class="now-col ' + cls + '"><h3>' + title + ' <span class="count">' + list.length + '</span></h3>' +
-        (list.length ? '<ul class="crop-list">' + list.join("") + "</ul>" : '<p class="muted">' + empty + "</p>") + "</div>";
-    };
-    var render = function () {
-      document.getElementById("now-title").textContent = MONTHS[sel - 1] + " in Gig Harbor";
-      document.getElementById("now-note").textContent = MONTH_NOTES[sel - 1];
-      document.getElementById("now-kicker").textContent = sel === thisMonth() ? "This month" : "Looking ahead";
-      var a = [], b = [], h = [];
-      CROPS.forEach(function (c) {
-        if (has(c.sowIn, sel)) a.push(item(c));
-        if (plantOut(c, sel)) {
-          var how = has(c.sowOut, sel) && has(c.plantOut, sel) ? "seed or starts" : has(c.sowOut, sel) ? "sow seed" : "plant starts";
-          b.push(item(c, how));
-        }
-        if (has(c.harvest, sel)) h.push(item(c));
-      });
-      cols.innerHTML =
-        column("Sow indoors", "in", a, "Nothing to start indoors this month.") +
-        column("Plant outdoors", "out", b, "Nothing to sow or plant outside this month.") +
-        column("Harvest", "hv", h, "Nothing ready to pick this month.");
-      Array.prototype.forEach.call(strip.querySelectorAll("button"), function (btn) {
-        btn.setAttribute("aria-pressed", +btn.dataset.m === sel ? "true" : "false");
-      });
-    };
-    var html = "";
-    for (var m = 1; m <= 12; m++) {
-      var n = 0;
-      CROPS.forEach(function (c) { if (has(c.sowIn, m) || plantOut(c, m)) n++; });
-      html += '<button type="button" data-m="' + m + '"' + (m === thisMonth() ? ' class="cur"' : "") + '><b>' + M3[m - 1] + "</b><small>" + n + " to plant</small></button>";
+  /* The pair entry between two crops, if any: {kind, why, src}. */
+  function pair(a, b) {
+    var lists = [["good", a.good], ["bad", a.bad]];
+    for (var k = 0; k < lists.length; k++) {
+      for (var i = 0; i < lists[k][1].length; i++) {
+        var p = lists[k][1][i];
+        if (p.s === b.slug) return { kind: lists[k][0], why: p.why, src: p.src };
+      }
     }
-    strip.innerHTML = html;
-    strip.addEventListener("click", function (e) {
-      var btn = e.target.closest("button");
-      if (!btn) return;
-      sel = +btn.dataset.m;
-      history.replaceState(null, "", sel === thisMonth() ? location.pathname : "?m=" + sel);
-      render();
-    });
-    render();
+    return null;
   }
+  function nbList(arr) {
+    return '<ul class="nb-list">' + arr.map(function (p) {
+      var name = isHerb(p.s) ? '<span class="chip herb">' + esc(p.s.slice(2)) + "</span>" : '<a class="chip" href="' + link(bySlug[p.s]) + '">' + esc(bySlug[p.s].name) + "</a>";
+      return "<li>" + name + "<span>" + esc(p.why) + "</span></li>";
+    }).join("") + "</ul>";
+  }
+  var NO_GOOD = "No research-backed pairings for this crop. It grows fine next to most things.";
+  var NO_BAD = "Nothing it needs to be kept away from.";
 
   /* ---------- Plant Guide ---------- */
   var cards = document.getElementById("guide-cards");
@@ -107,7 +72,9 @@
       cards.innerHTML = CROPS.filter(function (c) { return on[c.group]; }).map(function (c) {
         return '<a class="plant-card" href="' + link(c) + '">' + img(c) +
           '<div class="pc-body"><h3>' + esc(c.name) + '</h3>' +
-          '<ul class="pc-facts"><li><b>Sun</b>' + esc(c.sun) + '</li><li><b>Water</b>' + esc(c.water) + '</li><li><b>Spacing</b>' + esc(c.spacing) + ' in</li></ul></div></a>';
+          '<ul class="pc-facts"><li><b>Sun</b>' + (c.sun.indexOf("best") > -1 ? "Sun or part shade" : "Full sun") + "</li>" +
+          "<li><b>Spacing</b>" + esc(c.spacing) + "</li>" +
+          "<li><b>Harvest</b>" + esc(/^\d/.test(c.days) ? c.days + " days" : "Next season") + "</li></ul></div></a>";
       }).join("");
     };
     var chipsEl = document.getElementById("guide-groups");
@@ -129,22 +96,12 @@
   /* ---------- Plant profile ---------- */
   var prof = document.getElementById("plant-profile");
   if (prof) {
-    var slug = new URLSearchParams(location.search).get("crop");
-    var c = bySlug[slug];
+    var c = bySlug[new URLSearchParams(location.search).get("crop")];
     if (!c) {
       prof.innerHTML = '<p>We couldn\'t find that plant. <a href="plant-guide.html">See all plants in the guide</a>.</p>';
     } else {
       document.title = c.name + " | Plant Guide | Gig Harbor Community Garden";
       var i = CROPS.indexOf(c), prev = CROPS[(i + CROPS.length - 1) % CROPS.length], next = CROPS[(i + 1) % CROPS.length];
-      var nb = function (list) {
-        if (!list.length) return '<p class="muted">None listed.</p>';
-        list = list.filter(function (s) { return s.indexOf("h:") !== 0; }).concat(list.filter(function (s) { return s.indexOf("h:") === 0; }));
-        return '<ul class="chips">' + list.map(function (s) {
-          if (s.indexOf("h:") === 0) return '<li><span class="chip herb">' + esc(s.slice(2)) + "</span></li>";
-          var o = bySlug[s];
-          return '<li><a class="chip" href="' + link(o) + '">' + esc(o.name) + "</a></li>";
-        }).join("") + "</ul>";
-      };
       var row = function (label, cls, months) {
         var t = '<tr><th scope="row">' + label + "</th>";
         for (var m = 1; m <= 12; m++) t += '<td class="' + (has(months, m) ? cls : "") + (m === thisMonth() ? " cur" : "") + '"><span class="sr">' + (has(months, m) ? MONTHS[m - 1] : "") + "</span></td>";
@@ -156,28 +113,29 @@
       if (c.sowOut.length) rows += row("Sow outdoors", "ds", c.sowOut);
       if (c.plantOut.length) rows += row("Plant starts", "tp", c.plantOut);
       rows += row("Harvest", "hv", c.harvest);
+      var fact = function (label, val) { return val ? "<div><dt>" + label + "</dt><dd>" + esc(val) + "</dd></div>" : ""; };
+      var ph = c.photo;
+      var credit = ph ? '<figcaption class="photo-credit">Photo: <a href="' + esc(ph.page) + '" target="_blank" rel="noopener">' + esc(ph.artist || "Wikimedia Commons") + "</a>, " +
+        (ph.licenseUrl ? '<a href="' + esc(ph.licenseUrl) + '" target="_blank" rel="noopener">' + esc(ph.license) + "</a>" : esc(ph.license)) + ", via Wikimedia Commons</figcaption>" : "";
 
       prof.innerHTML =
         '<p class="crumbs"><a href="plant-guide.html">Plant Guide</a> / ' + esc(c.name) + "</p>" +
-        '<div class="profile-top">' + img(c, "hero-img") +
+        '<div class="profile-top"><figure>' + img(c, "hero-img") + credit + "</figure>" +
         '<div><h1>' + esc(c.name) + '</h1><p class="latin"><em>' + esc(c.latin) + "</em> · " + esc(c.family) + "</p>" +
         "<p>" + esc(c.about) + "</p>" +
         '<dl class="facts-list">' +
-        "<div><dt>Sun</dt><dd>" + esc(c.sun) + "</dd></div>" +
-        "<div><dt>Water</dt><dd>" + esc(c.water) + "</dd></div>" +
-        "<div><dt>Feeding</dt><dd>" + esc(c.feed) + "</dd></div>" +
-        "<div><dt>Spacing</dt><dd>" + esc(c.spacing) + " in apart, rows " + esc(c.rows) + " in</dd></div>" +
-        "<div><dt>Sow depth</dt><dd>" + esc(c.depth) + " in</dd></div>" +
-        "<div><dt>Grown</dt><dd>" + esc(c.how) + "</dd></div>" +
+        fact("Sun", c.sun) + fact("Spacing", c.spacing + " apart") + fact("Rows", c.rows + " apart") +
+        fact("Sow depth", c.depth) + fact("Days to harvest", c.days) + fact("Roots", c.roots) +
         "</dl></div></div>" +
         '<section class="profile-sec"><h2>When to grow it in Gig Harbor</h2>' +
         '<div class="season-wrap"><table class="season">' + head + rows + "</table></div>" +
         '<p class="local-note">' + esc(c.note) + "</p>" +
         '<p class="small"><a href="planting-schedule.html">See all crops on the planting schedule</a></p></section>' +
-        '<section class="profile-sec nb-cols"><div><h2><span class="mark good" aria-hidden="true">✓</span> Good neighbours</h2>' + nb(c.good) + "</div>" +
-        '<div><h2><span class="mark bad" aria-hidden="true">✗</span> Keep apart</h2>' + nb(c.bad) + "</div></section>" +
-        '<p class="fryd-link"><a class="btn ghost" href="' + esc(c.frydUrl) + '" target="_blank" rel="noopener">Browse ' + esc(c.name.toLowerCase()) + ' varieties on Fryd ↗</a></p>' +
-        '<p class="small muted">Plant facts, photo and neighbours from the <a href="https://fryd.app/en/library" target="_blank" rel="noopener">Fryd plant library</a>. Planting months are for the Gig Harbor area.</p>' +
+        '<section class="profile-sec nb-cols"><div><h2><span class="mark good" aria-hidden="true">✓</span> Good neighbours</h2>' +
+        (c.good.length ? nbList(c.good) : '<p class="muted">' + NO_GOOD + "</p>") + "</div>" +
+        '<div><h2><span class="mark bad" aria-hidden="true">✗</span> Keep apart</h2>' +
+        (c.bad.length ? nbList(c.bad) : '<p class="muted">' + NO_BAD + "</p>") + "</div></section>" +
+        '<section class="profile-sec sources"><h2>Sources</h2><ul class="small">' + c.sources.map(function (k) { return "<li>" + srcLink(k) + "</li>"; }).join("") + "</ul></section>" +
         '<nav class="prev-next" aria-label="More plants"><a href="' + link(prev) + '">← ' + esc(prev.name) + '</a><a href="' + link(next) + '">' + esc(next.name) + " →</a></nav>";
     }
   }
@@ -195,20 +153,10 @@
         b.setAttribute("aria-pressed", b.dataset.s === (pick && pick.slug) ? "true" : "false");
       });
       if (!pick) { result.innerHTML = '<p class="muted">Pick a plant above to see what to grow beside it.</p>'; return; }
-      var g = [], b2 = [];
-      CROPS.forEach(function (o) {
-        var r = rel(pick, o);
-        if (r === "good") g.push(o); else if (r === "bad") b2.push(o);
-      });
-      var herbsG = pick.good.filter(function (s) { return s.indexOf("h:") === 0; }).map(function (s) { return s.slice(2); });
-      var herbsB = pick.bad.filter(function (s) { return s.indexOf("h:") === 0; }).map(function (s) { return s.slice(2); });
-      var list = function (arr, herbs) {
-        var out = arr.map(function (o) { return '<li><a class="chip" href="' + link(o) + '">' + esc(o.name) + "</a></li>"; })
-          .concat(herbs.map(function (h) { return '<li><span class="chip herb">' + esc(h) + "</span></li>"; }));
-        return out.length ? '<ul class="chips">' + out.join("") + "</ul>" : '<p class="muted">None.</p>';
-      };
-      result.innerHTML = '<div class="nb-cols"><div><h3><span class="mark good" aria-hidden="true">✓</span> ' + esc(pick.name) + " grow well with</h3>" + list(g, herbsG) +
-        '</div><div><h3><span class="mark bad" aria-hidden="true">✗</span> Keep ' + esc(pick.name.toLowerCase()) + " away from</h3>" + list(b2, herbsB) + "</div></div>";
+      result.innerHTML = '<div class="nb-cols"><div><h3><span class="mark good" aria-hidden="true">✓</span> ' + esc(pick.name) + " grow well with</h3>" +
+        (pick.good.length ? nbList(pick.good) : '<p class="muted">' + NO_GOOD + "</p>") +
+        '</div><div><h3><span class="mark bad" aria-hidden="true">✗</span> Keep ' + esc(pick.name.toLowerCase()) + " away from</h3>" +
+        (pick.bad.length ? nbList(pick.bad) : '<p class="muted">' + NO_BAD + "</p>") + "</div></div>";
     };
     picker.addEventListener("click", function (e) {
       var b = e.target.closest("button");
@@ -221,26 +169,21 @@
 
     var mx = document.getElementById("pair-matrix");
     if (mx) {
-      var SYM = { good: "✓", bad: "✗", ok: "", self: "" };
-      var LBL = { good: "grow well together", bad: "keep apart", ok: "no strong effect", self: "" };
       var t = '<thead><tr><td></td>' + CROPS.map(function (c) { return '<th scope="col"><span>' + esc(c.name) + "</span></th>"; }).join("") + "</tr></thead><tbody>";
       CROPS.forEach(function (a) {
         t += '<tr><th scope="row">' + esc(a.name) + "</th>";
         CROPS.forEach(function (b) {
-          var r = rel(a, b);
-          t += '<td class="' + r + '"' + (r !== "self" ? ' title="' + esc(a.name + " + " + b.name + ": " + LBL[r]) + '"' : "") + ">" + SYM[r] + "</td>";
+          if (a === b) { t += '<td class="self"></td>'; return; }
+          var p = pair(a, b);
+          if (!p) { t += '<td class="ok"></td>'; return; }
+          t += '<td class="' + p.kind + '" title="' + esc(a.name + " + " + b.name + ": " + p.why) + '">' + (p.kind === "good" ? "✓" : "✗") + "</td>";
         });
         t += "</tr>";
       });
       mx.innerHTML = t + "</tbody>";
     }
-  }
-
-  /* ---------- Search Plant Varieties: open a crop's Fryd page in the frame ---------- */
-  var frame = document.getElementById("fryd-frame");
-  if (frame) {
-    var fc = bySlug[new URLSearchParams(location.search).get("crop")];
-    if (fc && fc.frydUrl) frame.src = fc.frydUrl;
+    var srcList = document.getElementById("pair-sources");
+    if (srcList) srcList.innerHTML = ["wsucomp", "umn", "blight"].map(function (k) { return "<li>" + srcLink(k) + "</li>"; }).join("");
   }
 
   /* ---------- Home page box ---------- */

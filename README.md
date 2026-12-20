@@ -44,9 +44,9 @@ A plain HTML/CSS site styled after *The Sprout & Trowel* newsletter. It doesn't 
 
 ## Grow With Us pages
 
-All crop data is in `assets/js/grow-data.js`, shared with the planting schedule. Each crop has its planting months (1 = Jan), the local growing note, and a snapshot of plant facts, photo and good and bad neighbours from the Fryd plant database (fryd.app). To add a crop or change a month, edit that file. The one-line monthly headlines are at the top of `assets/js/grow.js`. The sample plot plans are plain HTML in `plot-layouts.html` (one grid square = 1 sq ft; 14 across, 4 down). The Grow With Us drop-down menu is repeated in the header of every page.
+All crop data is in `assets/js/grow-data.js`, shared with the planting schedule. Each crop has its planting months (1 = Jan), the local growing note, growing facts from WSU Extension (EM057E), and good and bad neighbours from university extension research, each with its source. To add a crop or change a month, edit that file. The one-line monthly headlines are at the top of `assets/js/grow.js`. The sample plot plans are plain HTML in `plot-layouts.html` (one grid square = 1 sq ft; 14 across, 4 down). The Grow With Us drop-down menu is repeated in the header of every page.
 
-Plant photos load from Fryd's image server (cdn.fryd.app). Each plant profile has a button that opens that crop's page in Fryd's free public library in a new tab (`frydUrl` in grow-data.js).
+Plant photos go in `assets/img/plants/` named after the crop (for example `tomatoes.jpg`); add the file name and photo credit to that crop in grow-data.js. Crops without a photo show a plain leaf placeholder.
 
 ## Join form → Google Form
 
