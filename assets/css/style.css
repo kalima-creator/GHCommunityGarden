@@ -296,3 +296,12 @@ legend { font-weight: 600; padding: 0 6px; }
 .plant-grid tr.note p { margin: 0; }
 .card-head .sw { margin-right: 6px; }
 .plant-grid { table-layout: fixed; }
+
+/* Merch page: a storefront panel that links to Bonfire */
+.btn.merch { background: #2c5f80; border-color: #2c5f80; }
+.btn.merch:hover { background: #234c67; border-color: #234c67; }
+.storefront { background: var(--white); border: 1px solid var(--stone); border-top: 4px solid #2c5f80; padding: 24px; }
+.storefront a.card { text-decoration: none; color: inherit; }
+.storefront a.card img { height: auto; }
+.storefront a.card:hover .card-head { text-decoration: underline; }
+.storefront .go { text-align: center; margin: 24px 0 0; }

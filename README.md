@@ -20,6 +20,7 @@ A plain HTML/CSS site styled after *The Sprout & Trowel* newsletter. It doesn't 
 | `newsletter/` | Newsletter archive and Issue 1 |
 | `join.html` | Membership form |
 | `donate.html` | Donations |
+| `merch.html` | Merch!: links to the garden's Bonfire page |
 
 ## Upload to GitHub
 
@@ -41,6 +42,10 @@ A plain HTML/CSS site styled after *The Sprout & Trowel* newsletter. It doesn't 
 - **Videos:** on `grow.html`, copy one of the video cards and change the video ID (the part after `embed/`) and the title.
 - **Harvest number:** on `giving-back.html`, change the `~1,000 lb` text.
 - **Donate button:** on `donate.html`, replace `href="#"` on the **Donate online** button with your donation page link (for example Zeffy, PayPal or Givebutter).
+
+## Merch! page
+
+Bonfire doesn't allow its pages to be embedded, so `merch.html` links to the garden's Bonfire page instead. To change the link, replace every `https://www.bonfire.com/gig-harbor-community-garden` in that file. The product pictures are illustrations in `assets/img/merch/`; swap in Bonfire's product photos if you like.
 
 ## Grow With Us pages
 
