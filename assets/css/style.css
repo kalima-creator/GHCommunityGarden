@@ -304,4 +304,5 @@ legend { font-weight: 600; padding: 0 6px; }
 .storefront a.card { text-decoration: none; color: inherit; }
 .storefront a.card img { height: auto; }
 .storefront a.card:hover .card-head { text-decoration: underline; }
-.storefront .go { text-align: center; margin: 24px 0 0; }
+.storefront .shop-link { display: block; margin-top: auto; padding: 10px 18px; background: #2c5f80; color: var(--white); font-family: var(--serif-head); font-weight: 700; text-align: center; }
+.storefront a.card:hover .shop-link { background: #234c67; }
