@@ -13,9 +13,9 @@ A plain HTML/CSS site styled after *The Sprout & Trowel* newsletter. It doesn't 
 | `grow.html` | Grow Your Own: tips and videos |
 | `planting-schedule.html` | Month-by-month planting schedule |
 | `what-to-plant.html` | Old page, now forwards visitors to the planting schedule |
-| `plant-guide.html`, `plant.html` | Grow With Us: plant cards and one profile page per crop (`plant.html?crop=tomatoes`) |
-| `good-neighbours.html` | Grow With Us: companion chart |
-| `plot-layouts.html` | Grow With Us: sample 4 × 14 ft plot plans |
+| `plant-guide.html`, `plant.html` | Resources: plant cards and one profile page per crop (`plant.html?crop=tomatoes`) |
+| `good-neighbours.html` | Resources: companion chart |
+| `plot-layouts.html` | Resources: sample 4 × 14 ft plot plans |
 | `search-varieties.html` | Removed page, now forwards visitors to the Plant Guide |
 | `newsletter/` | Newsletter archive and Issue 1 |
 | `join.html` | Membership form |
@@ -47,9 +47,9 @@ A plain HTML/CSS site styled after *The Sprout & Trowel* newsletter. It doesn't 
 
 Bonfire doesn't allow its pages to be embedded, so each product card in `merch.html` links to its own Bonfire campaign (T-shirts, tote bags, mugs). To add a product, copy a card and change its link, picture and name. The product pictures are illustrations in `assets/img/merch/`; swap in Bonfire's product photos if you like.
 
-## Grow With Us pages
+## Resources pages (called "Grow With Us" in the code comments)
 
-All crop data is in `assets/js/grow-data.js`, shared with the planting schedule. Each crop has its planting months (1 = Jan), the local growing note, growing facts from WSU Extension (EM057E), and good and bad neighbours from university extension research, each with its source. To add a crop or change a month, edit that file. The one-line monthly headlines are at the top of `assets/js/grow.js`. The sample plot plans are plain HTML in `plot-layouts.html` (one grid square = 1 sq ft; 14 across, 4 down). The Grow With Us drop-down menu is repeated in the header of every page.
+All crop data is in `assets/js/grow-data.js`, shared with the planting schedule. Each crop has its planting months (1 = Jan), the local growing note, growing facts from WSU Extension (EM057E), and good and bad neighbours from university extension research, each with its source. To add a crop or change a month, edit that file. The one-line monthly headlines are at the top of `assets/js/grow.js`. The sample plot plans are plain HTML in `plot-layouts.html` (one grid square = 1 sq ft; 14 across, 4 down). The Resources drop-down menu is repeated in the header of every page.
 
 Plant photos are openly licensed Wikimedia Commons images, linked (not stored) from upload.wikimedia.org. Each crop's `img` and `photo` (author, licence, page link) in grow-data.js say which photo it uses. If a link ever breaks, that crop shows a leaf placeholder. To use your own photo instead, put it in `assets/img/plants/` (for example `tomatoes.jpg`), set `img` to that path and update `photo`.
 
