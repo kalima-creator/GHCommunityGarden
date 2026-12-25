@@ -10,7 +10,8 @@ A plain HTML/CSS site styled after *The Sprout & Trowel* newsletter. It doesn't 
 | `about.html` | About / Our Roots |
 | `giving-back.html` | Food bank plots |
 | `events.html` | Calendar of potlucks, garden parties and tutorials |
-| `grow.html` | Grow Your Own: tips and videos |
+| `grow.html` | Removed page, now forwards visitors to Videos |
+| `videos.html` | Resources: garden tip videos |
 | `planting-schedule.html` | Month-by-month planting schedule |
 | `what-to-plant.html` | Old page, now forwards visitors to the planting schedule |
 | `plant-guide.html`, `plant.html` | Resources: plant cards and one profile page per crop (`plant.html?crop=tomatoes`) |
@@ -39,7 +40,7 @@ A plain HTML/CSS site styled after *The Sprout & Trowel* newsletter. It doesn't 
 ## Common edits
 
 - **Events:** edit `assets/js/events.js`. Recurring events repeat March through October. The two tutorials are examples, so replace or delete them.
-- **Videos:** on `grow.html`, copy one of the video cards and change the video ID (the part after `embed/`) and the title.
+- **Videos:** on `videos.html`, copy one of the video cards and change the video ID (the part after `embed/`) and the title.
 - **Harvest number:** on `giving-back.html`, change the `~1,000 lb` text.
 - **Donate button:** on `donate.html`, replace `href="#"` on the **Donate online** button with your donation page link (for example Zeffy, PayPal or Givebutter).
 
