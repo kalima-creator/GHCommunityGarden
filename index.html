@@ -15,6 +15,17 @@
     .hero-quote { margin: 0; padding: 0; border: 0; max-width: 480px; color: var(--white); text-shadow: 0 1px 8px rgba(0,0,0,.6); }
     .hero .hero-quote p { font-family: var(--serif-head); font-style: italic; font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.3; max-width: none; margin: 0 0 .5em; }
     .hero-quote footer { font-size: 1.1rem; font-weight: 600; }
+    .hero-quotes { display: grid; align-items: center; max-width: 520px; }
+    .hero-quotes .hero-quote { grid-area: 1 / 1; max-width: none; opacity: 0; visibility: hidden; transition: opacity .8s, visibility .8s; }
+    .hero-quotes .hero-quote.on { opacity: 1; visibility: visible; }
+    .hero-quotes .hero-quote.long p { font-size: clamp(1.3rem, 2.4vw, 1.75rem); }
+    .quote-nav { grid-row: 2; display: flex; align-items: center; margin: 10px 0 0 -8px; }
+    .quote-nav button { width: 32px; height: 32px; padding: 0; border: 0; background: none; color: var(--white); cursor: pointer; display: grid; place-items: center; }
+    .quote-nav .dot::before { content: ""; width: 10px; height: 10px; border: 2px solid var(--white); border-radius: 50%; }
+    .quote-nav .dot[aria-current="true"]::before { background: var(--white); }
+    .quote-nav svg { width: 14px; height: 14px; fill: currentColor; }
+    .quote-nav button:focus-visible { outline: 2px solid var(--white); }
+    @media (prefers-reduced-motion: reduce) { .hero-quotes .hero-quote { transition: none; } }
     @media (max-width: 860px) { .hero .overlay { background: rgba(40,44,28,.5); } }
   </style>
 </head>
@@ -66,10 +77,33 @@
       <div class="overlay">
         <div class="wrap">
           <h1 class="sr-only">Gig Harbor Community Garden</h1>
-          <blockquote class="hero-quote">
-            <p>“I came to love my rows, my beans… They attached me to the earth.”</p>
-            <footer>Henry David Thoreau, <cite>Walden</cite></footer>
-          </blockquote>
+          <!-- Rotating quotes: to add one, copy a <blockquote> block. Add "long" to its class for smaller text. The first one shows when the page opens. -->
+          <div class="hero-quotes" id="hero-quotes" role="group" aria-label="Quotes about growing vegetables">
+            <blockquote class="hero-quote on">
+              <p>“I came to love my rows, my beans… They attached me to the earth.”</p>
+              <footer>Henry David Thoreau, <cite>Walden</cite></footer>
+            </blockquote>
+            <blockquote class="hero-quote">
+              <p>“Lettuce is like conversation: it must be fresh and crisp…”</p>
+              <footer>Charles Dudley Warner, <cite>My Summer in a Garden</cite></footer>
+            </blockquote>
+            <blockquote class="hero-quote long">
+              <p>“When I go into my garden with a spade, and dig a bed, I feel such an exhilaration and health…”</p>
+              <footer>Ralph Waldo Emerson, <cite>Man the Reformer</cite></footer>
+            </blockquote>
+            <blockquote class="hero-quote">
+              <p>“Let us cultivate our garden.”</p>
+              <footer>Voltaire, <cite>Candide</cite></footer>
+            </blockquote>
+            <blockquote class="hero-quote long">
+              <p>“No occupation is so delightful to me as the culture of the earth, and no culture comparable to that of the garden.”</p>
+              <footer>Thomas Jefferson, letter to Charles Willson Peale, 1811</footer>
+            </blockquote>
+            <blockquote class="hero-quote long">
+              <p>“It was one of the most bewitching sights in the world to observe a hill of beans thrusting aside the soil…”</p>
+              <footer>Nathaniel Hawthorne, <cite>Mosses from an Old Manse</cite></footer>
+            </blockquote>
+          </div>
         </div>
       </div>
     </div>
@@ -179,5 +213,54 @@
   <script src="assets/js/grow.js?v=10"></script>
   <script src="assets/js/events.js"></script>
   <script src="assets/js/site.js?v=3"></script>
+  <script>
+  /* Rotating quotes on the home page image */
+  (function () {
+    var SECONDS = 5; // how long each quote stays up
+    var box = document.getElementById("hero-quotes");
+    var quotes = box ? box.querySelectorAll(".hero-quote") : [];
+    if (quotes.length < 2) return;
+    var now = 0, timer = null;
+    var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var bar = document.createElement("div");
+    bar.className = "quote-nav";
+    var dots = Array.prototype.map.call(quotes, function (q, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "dot";
+      b.setAttribute("aria-label", "Show quote " + (i + 1) + " of " + quotes.length);
+      b.addEventListener("click", function () { show(i); stop(); });
+      bar.appendChild(b);
+      return b;
+    });
+    var toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "quote-toggle";
+    toggle.addEventListener("click", function () { if (timer) stop(); else start(); });
+    bar.appendChild(toggle);
+    box.appendChild(bar);
+
+    function show(i) {
+      now = i;
+      Array.prototype.forEach.call(quotes, function (q, n) { q.classList.toggle("on", n === i); });
+      dots.forEach(function (d, n) { d.setAttribute("aria-current", n === i ? "true" : "false"); });
+    }
+    function label() {
+      toggle.setAttribute("aria-label", timer ? "Pause quotes" : "Play quotes");
+      toggle.innerHTML = timer
+        ? '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z"/></svg>'
+        : '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z"/></svg>';
+    }
+    function start() {
+      clearInterval(timer);
+      timer = setInterval(function () { show((now + 1) % quotes.length); }, SECONDS * 1000);
+      label();
+    }
+    function stop() { clearInterval(timer); timer = null; label(); }
+
+    show(0);
+    if (still) stop(); else start();
+  })();
+  </script>
 </body>
 </html>
