@@ -12,6 +12,24 @@
     });
   }
 
+  /* ---------- Keep the tabs on screen while scrolling ---------- */
+  var masthead = document.querySelector(".masthead");
+  if (masthead && nav && toggle) {
+    var setBar = function () {
+      var row = toggle.offsetWidth ? toggle : nav; // phones keep the Menu button, wider windows keep the tabs
+      var above = Math.max(0, row.getBoundingClientRect().top - masthead.getBoundingClientRect().top - 10);
+      var root = document.documentElement;
+      root.style.setProperty("--stick-top", -above + "px");
+      root.style.setProperty("--bar", row.offsetHeight + 20 + "px");
+      root.classList.add("has-bar");
+      masthead.classList.add("sticks");
+    };
+    setBar();
+    window.addEventListener("resize", setBar);
+    window.addEventListener("load", setBar);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(setBar);
+  }
+
   /* ---------- Grow With Us drop-down ---------- */
   Array.prototype.forEach.call(document.querySelectorAll(".nav-drop"), function (d) {
     var b = d.querySelector(".nav-drop-btn");

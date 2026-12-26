@@ -90,6 +90,7 @@ a.chip:hover { border-color: var(--olive); background: var(--sage); }
 
 /* Plot layouts (4 x 14 ft, one grid cell = 1 sq ft) */
 .beds { display: grid; gap: 48px; }
+.bed { min-width: 0; }
 .bed-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
 .bed-head h2 { margin: 0; }
 .bed .when { color: var(--ink-soft); margin: 0 0 10px; }
@@ -134,7 +135,7 @@ a.chip:hover { border-color: var(--olive); background: var(--sage); }
 .nav .nav-sub a { display: block; padding: 8px 16px; border-bottom: 0; border-left: 3px solid transparent; }
 .nav .nav-sub a:hover { background: var(--sage); }
 .nav .nav-sub a[aria-current="page"] { border-left-color: var(--olive); font-weight: 600; }
-@media (max-width: 860px) {
+@media (max-width: 599px) {
   .nav-drop { flex-wrap: wrap; width: 100%; }
   .nav-drop-btn { display: none; }
   .nav-sub, .nav-drop:hover .nav-sub { display: flex; position: static; box-shadow: none; border: 0; border-left: 2px solid var(--stone); margin: 4px 0 0 4px; padding: 0; width: 100%; }
