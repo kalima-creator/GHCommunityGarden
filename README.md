@@ -20,6 +20,7 @@ A plain HTML/CSS site styled after *The Sprout & Trowel* newsletter. It doesn't 
 | `search-varieties.html` | Removed page, now forwards visitors to the Plant Guide |
 | `newsletter/` | Newsletter archive and Issue 1 |
 | `join.html` | Membership form |
+| `gardener-agreement.html` | Gardener Agreement (its own tab, also linked from the Join and payment pages) |
 | `donate.html` | Donations |
 | `merch.html` | Merch!: links to the garden's Bonfire campaigns |
 
