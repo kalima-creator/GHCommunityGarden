@@ -309,6 +309,9 @@ legend { font-weight: 600; padding: 0 6px; }
   .nav-toggle { display: inline-block; }
   .nav { display: none; width: 100%; flex-direction: column; align-items: flex-start; gap: 8px; padding-top: 8px; }
   .nav.open { display: flex; }
+  /* The name wraps to three lines here, so the logo grows to stand taller than it. */
+  .brand { gap: 14px; }
+  .brand-logo { height: clamp(108px, 36vw, 140px); }
 }
 
 /* The tabs stay on screen while the page scrolls. site.js adds .sticks and sets
