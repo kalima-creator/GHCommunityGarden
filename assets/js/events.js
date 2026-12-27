@@ -35,25 +35,15 @@ window.GARDEN_EVENTS = {
     }
   ],
 
-  // Example tutorials for the proof of concept. Replace with real dates.
-  ONE_OFF_EVENTS: [
-    {
-      type: "tutorial",
-      title: "Tutorial (example): Starting seeds in the greenhouse",
-      date: "2027-03-13",
-      start: "10:00",
-      end: "11:30",
-      place: "Wilkinson Farm greenhouse",
-      note: "Example entry. Edit or remove in assets/js/events.js."
-    },
-    {
-      type: "tutorial",
-      title: "Tutorial (example): Fall cover crops and mulching",
-      date: "2027-09-25",
-      start: "10:00",
-      end: "11:30",
-      place: "The garden at Wilkinson Farm",
-      note: "Example entry. Edit or remove in assets/js/events.js."
-    }
-  ]
+  // Add tutorials and other one-off events here, one block per event, like this:
+  // {
+  //   type: "tutorial",
+  //   title: "Name of the tutorial",
+  //   date: "2027-03-13",
+  //   start: "10:00",
+  //   end: "11:30",
+  //   place: "Wilkinson Farm greenhouse",
+  //   note: "A short description."
+  // },
+  ONE_OFF_EVENTS: []
 };
