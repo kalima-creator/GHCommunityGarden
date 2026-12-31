@@ -21,6 +21,11 @@
       #pay-check-venmo { margin-top: 48px; }
       .pay-jump { display: block; }
     }
+    .pay-note { position: relative; }
+    .peek-link { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
+    .peek-pop { position: absolute; left: 0; top: 100%; z-index: 30; width: 462px; max-width: calc(100vw - 48px); padding-top: 6px; }
+    .peek-pop[hidden] { display: none; }
+    .peek-pop img { width: 100%; height: auto; border: 1px solid var(--rule); box-shadow: 0 6px 18px rgba(0,0,0,.2); }
   </style>
 </head>
 <body>
@@ -85,7 +90,7 @@
         <div class="pay-options">
           <section class="pay-option" id="pay-card" aria-labelledby="pay-card-title">
             <h2 id="pay-card-title">Pay by credit card</h2>
-            <p>Use this form to pay online with your card. <strong>NOTE</strong>: Zeffy, our payment service, adds an optional contribution to your total. <u>It does not go to the garden</u>. To pay only your membership fee, change it to $0 in the Summary section.</p>
+            <p class="pay-note">Use this form to pay online with your card. <strong>NOTE</strong>: Zeffy, our payment service, adds an optional contribution to your total. <u>It does not go to the garden</u>. <span class="peek"><a class="peek-link" href="assets/img/zeffy-contribution.png" aria-expanded="false" aria-controls="zeffy-contribution">To pay only your membership fee, change it to $0 in the Summary section.</a><span class="peek-pop" id="zeffy-contribution" hidden><img src="assets/img/zeffy-contribution.png" width="462" height="251" alt="The optional “Help keep Zeffy free” part of the payment form, with Other chosen in the drop-down box and the contribution set to $0."></span></span></p>
             <div class="pay-frame membership">
               <iframe title="Membership payment form: credit card" src="https://www.zeffy.com/en-US/embed/ticketing/gig-harbor-community-garden-membership" allowpaymentrequest allowtransparency="true"></iframe>
             </div>
@@ -123,5 +128,24 @@
   </footer>
   <script src="assets/js/events.js?v=4"></script>
   <script src="assets/js/site.js?v=4"></script>
+  <script>
+    /* Shows the Zeffy contribution picture on hover, or on a tap or Enter */
+    (function () {
+      var box = document.querySelector(".peek"), link = box.querySelector(".peek-link"), pop = box.querySelector(".peek-pop"), timer;
+      function show(on) {
+        clearTimeout(timer);
+        pop.hidden = !on;
+        link.setAttribute("aria-expanded", on ? "true" : "false");
+      }
+      box.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") show(true); });
+      box.addEventListener("pointerleave", function (e) {
+        if (e.pointerType === "mouse") { clearTimeout(timer); timer = setTimeout(function () { show(false); }, 200); }
+      });
+      link.addEventListener("click", function (e) { e.preventDefault(); show(pop.hidden); });
+      pop.addEventListener("click", function () { show(false); });
+      document.addEventListener("click", function (e) { if (!box.contains(e.target)) show(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") show(false); });
+    })();
+  </script>
 </body>
 </html>
