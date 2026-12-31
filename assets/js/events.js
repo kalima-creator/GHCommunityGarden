@@ -45,5 +45,16 @@ window.GARDEN_EVENTS = {
   //   place: "Wilkinson Farm greenhouse",
   //   note: "A short description."
   // },
-  ONE_OFF_EVENTS: []
+  // Leave start and end as "" if the time isn't known yet.
+  ONE_OFF_EVENTS: [
+    {
+      type: "board",
+      title: "Board Meeting",
+      date: "2027-01-09",
+      start: "",
+      end: "",
+      place: "",
+      note: "Time and place to be announced."
+    }
+  ]
 };

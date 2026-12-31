@@ -20,7 +20,8 @@ A plain HTML/CSS site styled after *The Sprout & Trowel* newsletter. It doesn't 
 | `search-varieties.html` | Removed page, now forwards visitors to the Plant Guide |
 | `newsletter/` | Newsletter archive and Issue 1 |
 | `join.html` | Membership form |
-| `gardener-agreement.html` | Gardener Agreement (its own tab, also linked from the Join and payment pages) |
+| `gardener-agreement.html` | Member Agreement (first under the Membership tab, also linked from the Join and payment pages) |
+| `by-laws.html`, `board-members.html`, `board-meeting-minutes.html` | Governance pages (in progress) |
 | `donate.html` | Donations |
 | `merch.html` | Merch!: links to the garden's Bonfire campaigns |
 
@@ -40,7 +41,7 @@ A plain HTML/CSS site styled after *The Sprout & Trowel* newsletter. It doesn't 
 
 ## Common edits
 
-- **Events:** edit `assets/js/events.js`. Recurring events repeat March through October. The two tutorials are examples, so replace or delete them.
+- **Events:** edit `assets/js/events.js`. Recurring events repeat March through October. Add tutorials and other one-off events under `ONE_OFF_EVENTS`.
 - **Videos:** on `videos.html`, copy one of the video cards and change the video ID (the part after `embed/`) and the title.
 - **Harvest number:** on `giving-back.html`, change the `~1,000 lb` text.
 - **Donate button:** on `donate.html`, replace `href="#"` on the **Donate online** button with your donation page link (for example Zeffy, PayPal or Givebutter).

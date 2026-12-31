@@ -95,9 +95,11 @@
     var lines = [
       "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Gig Harbor Community Garden//Events//EN",
       "BEGIN:VEVENT",
-      "UID:" + icsStamp(ev.date, ev.start) + "-" + (ev.id || ev.type) + "@ghcg",
+      "UID:" + icsStamp(ev.date, ev.start || "00:00") + "-" + (ev.id || ev.type) + "@ghcg",
       "DTSTAMP:" + icsStamp(new Date(), "00:00") + "Z",
-      "DTSTART;TZID=America/Los_Angeles:" + icsStamp(ev.date, ev.start)
+      ev.start // no time yet: make it an all-day entry
+        ? "DTSTART;TZID=America/Los_Angeles:" + icsStamp(ev.date, ev.start)
+        : "DTSTART;VALUE=DATE:" + icsStamp(ev.date, "00:00").slice(0, 8)
     ];
     if (ev.end) lines.push("DTEND;TZID=America/Los_Angeles:" + icsStamp(ev.date, ev.end));
     lines.push("SUMMARY:" + ev.title, "LOCATION:" + ev.place, "DESCRIPTION:" + (ev.note || ""), "END:VEVENT", "END:VCALENDAR");
@@ -113,7 +115,7 @@
     return a;
   }
 
-  var TYPE_LABEL = { potluck: "Potluck", cleanup: "Garden party", tutorial: "Tutorial" };
+  var TYPE_LABEL = { potluck: "Potluck", cleanup: "Garden party", tutorial: "Tutorial", board: "Meeting" };
 
   function eventItem(ev, withButton) {
     var li = document.createElement("li");
@@ -127,7 +129,7 @@
     li.querySelector("h3").appendChild(document.createTextNode(ev.title));
     li.querySelector(".when").textContent =
       DAYS[ev.date.getDay()] + ", " + MONTHS[ev.date.getMonth()] + " " + ev.date.getDate() + ", " + ev.date.getFullYear() +
-      " · " + timeRange(ev) + " · " + ev.place;
+      (ev.start ? " · " + timeRange(ev) : "") + (ev.place ? " · " + ev.place : "");
     li.querySelector(".note").textContent = ev.note || "";
     if (withButton) li.appendChild(addToCalendarLink(ev));
     return li;
@@ -170,6 +172,8 @@
     var evs = allEvents();
     var month = cfg.SEASON_MONTHS[0];
     var year = cfg.SEASON_YEAR;
+    var next = upcoming(evs)[0]; // open on the month of the next event
+    if (next) { month = next.date.getMonth() + 1; year = next.date.getFullYear(); }
     var label = document.getElementById("month-label");
 
     var draw = function () {
@@ -185,7 +189,7 @@
         html += '<td><span class="n">' + day + "</span>";
         evs.forEach(function (e) {
           if (e.date.getFullYear() === year && e.date.getMonth() === month - 1 && e.date.getDate() === day) {
-            html += '<span class="ev ' + e.type + '">' + fmtTime(e.start) + " " + e.title.replace(/^Tutorial \(example\): /, "Tutorial: ") + "</span>";
+            html += '<span class="ev ' + e.type + '">' + (e.start ? fmtTime(e.start) + " " : "") + e.title.replace(/^Tutorial \(example\): /, "Tutorial: ") + "</span>";
           }
         });
         html += "</td>";
