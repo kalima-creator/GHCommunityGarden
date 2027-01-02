@@ -22,13 +22,22 @@
     .rules li li { break-inside: avoid; margin-bottom: .3em; }
     @media (max-width: 860px) { .rules ul.two { columns: 1; } .rules > li { grid-template-columns: 44px 1fr; } .rules > li::before { font-size: 1.6rem; } }
     .pay-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
-    .pay-option { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-row: span 4; }
+    .pay-option { padding: 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-row: span 4; }
     .pay-option h3 { font-size: 1.6rem; margin-bottom: .2em; }
-    .pay-jump { display: none; }
+    /* Frame height. A form longer than this scrolls inside its frame. */
+    .pay-options .pay-frame.membership iframe { height: 680px; }
+    .pay-choose { display: none; }
     @media (max-width: 860px) {
       .pay-options { grid-template-columns: 1fr; }
+      .pay-options .pay-frame.membership iframe { height: clamp(420px, 72vh, 620px); }
       #pay-check-venmo { margin-top: 48px; }
-      .pay-jump { display: block; }
+      /* Phones: two buttons, one form at a time (needs the script below; without it both forms show) */
+      .pay-choose.on { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 24px; }
+      .pay-choose p { grid-column: 1 / -1; margin: 0; }
+      .pay-choose button { font: inherit; font-weight: 600; line-height: 1.25; min-height: 56px; padding: 8px; background: var(--white); color: var(--olive); border: 2px solid var(--olive); cursor: pointer; }
+      .pay-choose button[aria-pressed="true"] { background: var(--olive); color: var(--white); }
+      .pay-choose.on + .pay-options #pay-check-venmo { margin-top: 0; }
+      .pay-choose.on + .pay-options .pay-option:not(.chosen) { display: none; }
     }
     .pay-note { position: relative; }
     .peek-link { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
@@ -183,7 +192,11 @@
     <section class="tint" id="payment" aria-labelledby="payment-title">
       <div class="wrap">
         <h2 id="payment-title">Payment Options</h2>
-        <p class="pay-jump">Paying by check or Venmo? <a href="#pay-check-venmo">Go to that form</a>.</p>
+        <div class="pay-choose" role="group" aria-labelledby="pay-choose-label">
+          <p id="pay-choose-label">There are two ways to pay. Choose one:</p>
+          <button type="button" data-pay="pay-card" aria-pressed="true">Credit card</button>
+          <button type="button" data-pay="pay-check-venmo" aria-pressed="false">Check or Venmo</button>
+        </div>
         <div class="pay-options">
           <section class="pay-option" id="pay-card" aria-labelledby="pay-card-title">
             <h3 id="pay-card-title">Pay by credit card</h3>
@@ -242,6 +255,22 @@
       pop.addEventListener("click", function () { show(false); });
       document.addEventListener("click", function (e) { if (!box.contains(e.target)) show(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape") show(false); });
+    })();
+  </script>
+  <script>
+    /* Phones: the two buttons choose which payment form shows */
+    (function () {
+      var box = document.querySelector(".pay-choose"), buttons = box.querySelectorAll("button");
+      function choose(id) {
+        buttons.forEach(function (b) {
+          var on = b.dataset.pay === id;
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+          document.getElementById(b.dataset.pay).classList.toggle("chosen", on);
+        });
+      }
+      buttons.forEach(function (b) { b.addEventListener("click", function () { choose(b.dataset.pay); }); });
+      choose(location.hash === "#pay-check-venmo" ? "pay-check-venmo" : "pay-card");
+      box.classList.add("on");
     })();
   </script>
   <script>
