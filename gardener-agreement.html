@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Member Agreement | Gig Harbor Community Garden</title>
-  <meta name="description" content="What every member at the Gig Harbor Community Garden agrees to.">
+  <title>Member Agreement &amp; Payment | Gig Harbor Community Garden</title>
+  <meta name="description" content="What every member at the Gig Harbor Community Garden agrees to, and how to pay the yearly membership fee.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,6 +21,20 @@
     .rules ul.two { columns: 2; column-gap: 40px; }
     .rules li li { break-inside: avoid; margin-bottom: .3em; }
     @media (max-width: 860px) { .rules ul.two { columns: 1; } .rules > li { grid-template-columns: 44px 1fr; } .rules > li::before { font-size: 1.6rem; } }
+    .pay-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+    .pay-option { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-row: span 4; }
+    .pay-option h3 { font-size: 1.6rem; margin-bottom: .2em; }
+    .pay-jump { display: none; }
+    @media (max-width: 860px) {
+      .pay-options { grid-template-columns: 1fr; }
+      #pay-check-venmo { margin-top: 48px; }
+      .pay-jump { display: block; }
+    }
+    .pay-note { position: relative; }
+    .peek-link { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
+    .peek-pop { position: absolute; left: 0; top: 100%; z-index: 30; width: 462px; max-width: calc(100vw - 48px); padding-top: 6px; }
+    .peek-pop[hidden] { display: none; }
+    .peek-pop img { width: 100%; height: auto; border: 1px solid var(--rule); box-shadow: 0 6px 18px rgba(0,0,0,.2); }
   </style>
 </head>
 <body>
@@ -42,9 +56,8 @@
         <div class="nav-drop">
           <a class="nav-drop-top" href="join.html" aria-current="page">Membership</a><button type="button" class="nav-drop-btn" aria-expanded="false" aria-label="Show Membership pages"><span aria-hidden="true">▾</span></button>
           <div class="nav-sub">
-            <a href="gardener-agreement.html" aria-current="page">Member Agreement</a>
+            <a href="gardener-agreement.html" aria-current="page">Member Agreement &amp; Payment</a>
             <a href="join.html">Become a Member</a>
-            <a href="membership-payment.html">Membership Payment</a>
           </div>
         </div>
         <div class="nav-drop">
@@ -76,8 +89,8 @@
 
     <div class="wrap page-head">
       <p class="kicker">Membership</p>
-      <h1>Member Agreement</h1>
-      <p class="lead">Every member agrees to these guidelines, set out by the Gig Harbor Community Garden Board of Directors to help our garden and our community thrive.</p>
+      <h1>Member Agreement &amp; Payment</h1>
+      <p class="lead">To help our garden and our community thrive we ask Members to agree to the guidelines outlined below. At bottom, you can select <a href="#payment">payment options</a>, with understanding that you accept the Member Agreement.</p>
     </div>
 
     <section style="padding-top:0">
@@ -135,7 +148,7 @@
           </div></li>
           <li><div>
             <h2>Member Dues</h2>
-            <p>The <a href="membership-payment.html">yearly membership fee must be paid</a> <em>in advance</em> of planting, and no later than <strong>February 1</strong>. After that date, an unpaid plot may be reassigned to another member or to someone waiting for a plot. Membership in the previous year does not guarantee a plot. A member keeps their plot only by paying the fee on time.</p>
+            <p>The <a href="#payment">yearly membership fee must be paid</a> <em>in advance</em> of planting, and no later than <strong>February 1</strong>. After that date, an unpaid plot may be reassigned to another member or to someone waiting for a plot. Membership in the previous year does not guarantee a plot. A member keeps their plot only by paying the fee on time.</p>
           </div></li>
           <li><div>
             <h2>Neglected Plots</h2>
@@ -167,6 +180,31 @@
       </div>
     </section>
 
+    <section class="tint" id="payment" aria-labelledby="payment-title">
+      <div class="wrap">
+        <h2 id="payment-title">Payment Options</h2>
+        <p class="pay-jump">Paying by check or Venmo? <a href="#pay-check-venmo">Go to that form</a>.</p>
+        <div class="pay-options">
+          <section class="pay-option" id="pay-card" aria-labelledby="pay-card-title">
+            <h3 id="pay-card-title">Pay by credit card</h3>
+            <p class="pay-note">Use this form to pay online with your card. <strong>NOTE</strong>: Zeffy, our payment service, adds an optional contribution to your total. <u>It does not go to the garden</u>. <span class="peek"><a class="peek-link" href="assets/img/zeffy-contribution.png" aria-expanded="false" aria-controls="zeffy-contribution">To pay only your membership fee, change it to $0 in the Summary section.</a><span class="peek-pop" id="zeffy-contribution" hidden><img src="assets/img/zeffy-contribution.png" width="462" height="251" alt="The optional “Help keep Zeffy free” part of the payment form, with Other chosen in the drop-down box and the contribution set to $0."></span></span></p>
+            <div class="pay-frame membership">
+              <iframe loading="lazy" title="Membership payment form: credit card" src="https://www.zeffy.com/en-US/embed/ticketing/gig-harbor-community-garden-membership" allowpaymentrequest allowtransparency="true"></iframe>
+            </div>
+            <p class="center small muted mt">Form not loading? <a href="https://www.zeffy.com/en-US/ticketing/gig-harbor-community-garden-membership" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+          </section>
+          <section class="pay-option" id="pay-check-venmo" aria-labelledby="pay-check-venmo-title">
+            <h3 id="pay-check-venmo-title">Pay by check or Venmo</h3>
+            <p>Fill out this form first. You will receive payment instructions by email.</p>
+            <div class="pay-frame membership">
+              <iframe loading="lazy" title="Membership payment form: check or Venmo" src="https://www.zeffy.com/en-US/embed/ticketing/gig-harbor-community-garden-membership-check" allowpaymentrequest allowtransparency="true"></iframe>
+            </div>
+            <p class="center small muted mt">Form not loading? <a href="https://www.zeffy.com/en-US/ticketing/gig-harbor-community-garden-membership-check" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
   </main>
   <footer class="site-footer">
     <div class="wrap">
@@ -187,5 +225,39 @@
   </footer>
   <script src="assets/js/events.js?v=4"></script>
   <script src="assets/js/site.js?v=4"></script>
+  <script>
+    /* Shows the Zeffy contribution picture on hover, or on a tap or Enter */
+    (function () {
+      var box = document.querySelector(".peek"), link = box.querySelector(".peek-link"), pop = box.querySelector(".peek-pop"), timer;
+      function show(on) {
+        clearTimeout(timer);
+        pop.hidden = !on;
+        link.setAttribute("aria-expanded", on ? "true" : "false");
+      }
+      box.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") show(true); });
+      box.addEventListener("pointerleave", function (e) {
+        if (e.pointerType === "mouse") { clearTimeout(timer); timer = setTimeout(function () { show(false); }, 200); }
+      });
+      link.addEventListener("click", function (e) { e.preventDefault(); show(pop.hidden); });
+      pop.addEventListener("click", function () { show(false); });
+      document.addEventListener("click", function (e) { if (!box.contains(e.target)) show(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") show(false); });
+    })();
+  </script>
+  <script>
+    /* Arriving at the payment options: line the page up again once the fonts have loaded, unless the visitor has started scrolling */
+    (function () {
+      var target = location.hash.length > 1 && document.getElementById(location.hash.slice(1)), moved = false;
+      if (!target) return;
+      ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (t) {
+        window.addEventListener(t, function () { moved = true; }, { once: true, passive: true });
+      });
+      window.addEventListener("load", function () {
+        (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
+          requestAnimationFrame(function () { if (!moved) target.scrollIntoView({ behavior: "instant", block: "start" }); });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

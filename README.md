@@ -20,7 +20,8 @@ A plain HTML/CSS site styled after *The Sprout & Trowel* newsletter. It doesn't 
 | `search-varieties.html` | Removed page, now forwards visitors to the Plant Guide |
 | `newsletter/` | Newsletter archive and Issue 1 |
 | `join.html` | Membership form |
-| `gardener-agreement.html` | Member Agreement (first under the Membership tab, also linked from the Join and payment pages) |
+| `gardener-agreement.html` | Member Agreement & Payment (first under the Membership tab): the agreement, then the card and check/Venmo forms |
+| `membership-payment.html` | Old page, now forwards visitors to the payment options on `gardener-agreement.html` |
 | `by-laws.html`, `board-members.html`, `board-meeting-minutes.html` | Governance pages (in progress) |
 | `donate.html` | Donations |
 | `merch.html` | Merch!: links to the garden's Bonfire campaigns |
